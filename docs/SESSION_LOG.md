@@ -363,3 +363,17 @@ ragte in die Fußzeile; letzter Ablauf-Kasten brach um; Artefakt-Spalte zu schma
 **CLAUDE:** 14 Folien (16:9): Titel, Projektziel, Spielumfang, Spielszenen, Items, Klassendiagramm, ADR 0003, ADR 0004,
 weitere ADRs, Qualitätssicherung, Export-Status, Werkzeugkette, Video, Fazit. Die Export-Folie sagt offen, dass die
 Builds noch vom Stand vor 1.0.0 stammen (APK versionName 0.1.0) – Neuexport mit `tools/export_all.ps1` steht aus.
+
+### 2.25 Exporte auf Stand 1.0.0
+> **USER:** Präsentation, Diagramm, Generatoren, Transkript und Doku committen und pushen; Editor wird geschlossen →
+Exporte mit `tools/export_all.ps1` auf 1.0.0 bringen, Export-Folie aktualisieren, Präsentation und Transkript neu erzeugen.
+`CMD:` `git commit` → `4a6b9e3 Abschlusspräsentation (.odp mit Video) und Klassendiagramm`; `git push` → `46c6dd0..4a6b9e3`
+`CMD:` Terminal-Panel: `& .\tools\export_all.ps1` → **EXPORT OK** (Web `index.wasm` 31 MB + `index.pck` 3 MB, Windows 103 MB,
+Linux 75 MB, Android-APK 56 MB)
+`CMD:` `aapt2 dump badging` → `versionName='1.0.0'`, arm64-v8a + armeabi-v7a; `apksigner verify` → v2 + v3 ✔
+`CMD:` `build/windows/SnakeGarden.exe --write-movie … --quit-after 30` → Titelbild, Exit 0 (nur Hinweis „2 resources still
+in use at exit“ beim Beenden über `--quit-after`)
+`CMD:` `node tools/serve_web.js 8060` + eingebauter Browser → Titel lädt, Leertaste → Hauptmenü, keine Konsolenfehler
+
+**CLAUDE:** Alle vier Builds stammen jetzt aus Version 1.0.0. Export-Folie aktualisiert, Präsentation und Transkript
+neu erzeugt. Offen bleiben nur der Linux-Test (kein Rechner) und der Android-Gerätetest (kein Gerät).

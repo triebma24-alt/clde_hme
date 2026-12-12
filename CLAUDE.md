@@ -125,7 +125,7 @@ so bleiben Szenen diff-freundlich und von Claude gut wartbar.
   Seiten als PNG prüfen: `libreoffice\program\python.exe -I tools/projektende/render_pages.py <pdf> <ordner>`), Präsentation `.odp`,
   Gameplay-Video `.mp4` (`bash tools/projektende/make_video.sh`); Klassendiagramm `node tools/projektende/class_diagram.js`;
   Präsentation `node tools/projektende/make_presentation.js` (schreibt die `.odp` als ZIP mit eingebettetem Video + Kontroll-PDF);
-  Exporte in `build/` stammen noch vom Stand vor 1.0.0 → vor der Abgabe neu exportieren. LibreOffice headless immer mit
+  Exporte in `build/` am 2026-12-12 aus Version 1.0.0 neu erzeugt (APK versionName 1.0.0). LibreOffice headless immer mit
   `-env:UserInstallation=file:///D:/Claude/THG/claude-projekt/libreoffice-profile` (portables Profil); Schriften liegen in
   `libreoffice\share\fonts\truetype\` (aus dem MSI-Ordner `Fonts\` kopiert, nicht in Windows installiert).
 

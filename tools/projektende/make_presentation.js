@@ -282,17 +282,17 @@ slide("Qualitätssicherung", [
 
 // 11 – Export-Status
 const exp = [
-	["Web (HTML5)", "`build/web/` – `index.wasm` 32 MB", "✔ lokal im Browser gespielt (`serve_web.js`)", "ok"],
-	["Windows", "`SnakeGarden.exe` – 102 MB", "✔ gestartet und aufgenommen, keine Fehler", "ok"],
-	["Linux", "`SnakeGarden.x86_64` – 76 MB", "⚠ erzeugt, ungetestet – kein Linux-Rechner", "warn"],
-	["Android", "`SnakeGarden.apk` – 56 MB (Debug)", "⚠ Signatur und Manifest geprüft – Gerätetest steht aus", "warn"],
+	["Web (HTML5)", "`index.wasm` 31 MB + `index.pck` 3 MB", "✔ im Browser geladen, Eingabe → Hauptmenü, keine Konsolenfehler", "ok"],
+	["Windows", "`SnakeGarden.exe` – 103 MB", "✔ gestartet, Titelbild aufgenommen, Exit-Code 0", "ok"],
+	["Linux", "`SnakeGarden.x86_64` – 75 MB", "⚠ erzeugt, ungetestet – kein Linux-Rechner", "warn"],
+	["Android", "`SnakeGarden.apk` – 56 MB (Debug)", "⚠ v1.0.0, Signatur v2/v3 geprüft – Gerätetest steht aus", "warn"],
 ];
 slide("Export-Status", [
 	head("Export-Status"),
 	tableRow(2.7, [[1.2, 3.9, "Plattform"], [5.15, 10.0, "Artefakt"], [15.2, 11.6, "Status"]], true),
 	...exp.map(([p, a, s, k], i) => [[1.2, 3.9, p, "grTd", "PTdBold"], [5.15, 10.0, a, "grTd", "PTd"], [15.2, 11.6, s, k === "ok" ? "grOk" : "grWarn", "PTd"]]
 		.map(([x, w, t, gs, ps]) => box(x, 3.75 + i * 1.2, w, 1.15, `<text:p text:style-name="${ps}">${md(t)}</text:p>`, gs)).join("")),
-	card(1.2, 8.85, 25.6, 2.6, "Hinweis", "Die Builds stammen vom Stand vor dem Versionssprung auf 1.0.0 (APK: versionName 0.1.0). Neuexport aller vier Plattformen mit `tools/export_all.ps1` bei geschlossenem Godot-Editor.", "grCardGrey"),
+	card(1.2, 8.85, 25.6, 2.6, "Stand", `Alle vier Builds am ${DATE_DE} mit \`tools/export_all.ps1\` aus Version 1.0.0 neu erzeugt (Web, Windows, Linux als Release, Android als signierter Debug-Build).`, "grCardGreen"),
 	box(1.2, 11.8, 25.6, 2.3, bullets([
 		"Android-Paket `io.github.triebma24alt.snakegarden`, Querformat, minSdk 24 / targetSdk 36, ohne Berechtigungen",
 		"Play Store später: Release-Keystore (nie im Repo) und AAB über Gradle + NDK",
