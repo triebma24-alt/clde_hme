@@ -1,7 +1,7 @@
 # CLAUDE.md – „Snake Garden“ (Snake-Arcade-Projekt, Godot 4.8)
 
 > Einstiegspunkt für jede neue Claude-Code-Sitzung (Büro: Windows, zu Hause: ggf. Linux).
-> Stand: 2026-12-12 – **Projektphase: v1.0 in Entwicklung (Grundgerüst steht).**
+> Stand: 2026-12-12 – **Projektphase: v1.0 in Entwicklung – v0.1 spielbar (alle Modi, Items, Menüs).**
 > Arbeitstitel des Spiels: **Snake Garden** (eigener Name, jederzeit änderbar in `project.godot`).
 
 ## 1. Projektziel
@@ -108,3 +108,14 @@ so bleiben Szenen diff-freundlich und von Claude gut wartbar.
 - CC0-Musik auswählen und herunterladen (OK des Users je Datei).
 - On-Screen-D-Pad für Android, Android-Toolchain (nach Web/Desktop).
 - LibreOffice, ffmpeg für das Projektende.
+
+## 8. Tests, Demo & Screenshots
+- **Logik-Tests + Kompilierprüfung aller Skripte** (headless, ~5 s):
+  `Godot_v4.8-stable_win64_console.exe --headless --path . res://tests/run_tests.tscn` → „TESTS: n bestanden, 0 fehlgeschlagen“.
+  (Als Szene starten, nicht mit `--script` – sonst fehlen die Autoloads.)
+- **Autopilot-Demo** `tests/demo_autoplay.tscn` (Optionen nach `--`: `modes=portal,maze maze=1..4 speed=… grid=… scheme=… seed=…`
+  oder `scene=res://scenes/menus/setup.tscn`). Mit `--write-movie <pfad>/f.png --fixed-fps 10 --quit-after N`
+  entstehen Einzelbilder (Screenshots/Video fürs Projektende). Ablage ausgewählter Bilder: `docs/screenshots/`.
+- `tests/` ist vom Export ausgeschlossen (`exclude_filter`).
+- Achtung: Ein `--headless --editor`/`--import`-Lauf überschreibt den MCP-Registry-Eintrag des laufenden
+  Editors → danach Editor neu starten, falls die MCP-Tools „no registry entry“ melden.

@@ -110,3 +110,40 @@ Siehe Chat-Antwort Sitzung 2 – Antworten werden hier nachgetragen.
 Commits werden trotzdem dem GitHub-Konto zugeordnet). Modi als kombinierbare Flags umgesetzt
 („keiner gewählt = Klassisch“) – entspricht dem Mix-Gedanken von Google Snake ohne Klassenexplosion.
 Arbeitstitel „Snake Garden“ (eigener Name).
+
+### 2.8 Commit & Push
+`CMD:` `git commit` → `1f56afd Initialer Projektstand …`
+`CMD:` `git push -u origin main` (im Hintergrund; Browser-Anmeldung über Git Credential Manager) → erfolgreich
+
+### 2.9 MCP-Verbindung
+`CMD:` `project_get_settings` → `AUTH_FAILED: no registry entry for D:\Claude\THG\claude-projekt\spiel`
+`CMD:` Registry gelesen (`%APPDATA%\godot-mcp-toolkit\entries\*.json`): Eintrag für Port 6550 vorhanden, `projects.json` leer
+
+**CLAUDE:** Der MCP-Server findet den Editor trotz Registry-Eintrag nicht. Statt weiter zu suchen,
+habe ich über die Godot-Kommandozeile geprüft (headless Tests, Movie-Maker-Screenshots). Der
+headless Import-Lauf hat den Registry-Eintrag zusätzlich überschrieben → Editor-Neustart nötig
+(ohnehin wegen Renderer-Wechsel).
+
+### 2.10 Aufbau v0.1
+`CMD:` `project.godot` (Name „Snake Garden“, Main-Scene, 1280×720 `canvas_items`/`expand`, Querformat,
+Compatibility-Renderer, Autoloads), `export_presets.cfg` (Web ohne Threads, Windows, Linux)
+`CMD:` Skripte geschrieben: Autoloads `SaveManager`, `Loc`+`UiStrings`, `GameSettings`, `AudioManager`,
+`InputRouter`, `SceneRouter`; Spiel `GameConfig`, `SnakeLogic`, `MazeLibrary`, `ItemDefs`, `ItemPainter`,
+`ColorSchemes`, `BoardView`, `SnakeView`, `ItemView`, `FxView`, `game.gd`; UI `UiKit`, `Hud`, `ItemIcon`,
+`MenuBackground`, Titel/Hauptmenü/Setup/Einstellungen/Bestenliste; Szenen unter `scenes/`
+`CMD:` `Godot_console --headless --path . --import` → 2 Parse-Fehler (leeres Const-Array indiziert,
+untypisierte Variable) → behoben
+`CMD:` `tests/run_tests.gd` (65 Prüfungen: Kompilierung aller Skripte, Wand-/Selbstkollision, Umkehr,
+Portal, alle Items, Magnet, Effektablauf, Highscore-Schlüssel, Determinismus, 300 Zufallspartien,
+Labyrinth-Startbereich) → **65/65 bestanden**
+`CMD:` `tests/demo_autoplay.tscn --write-movie … --fixed-fps 10` → Screenshots von Spiel und Menüs
+
+**CLAUDE:** Gefundene und behobene Probleme anhand der Screenshots:
+- Autopilot kreiste (ungekappte Flutfüllung überwog Abstand) → Fläche gekappt.
+- Globales Theme wirkte nicht im HUD (CanvasLayer unterbricht Theme-Vererbung) → Theme am HUD-Root gesetzt.
+- Schlange schnitt Ecken diagonal (Interpolation je Segment) → Körper folgt exakt den Rasterzellen,
+  nur Kopf und Schwanzende gleiten.
+- Menü-Hintergrund hatte Größe 0 (`set_anchors_preset` ohne Offsets) → `set_anchors_and_offsets_preset`.
+- Setup-/Einstellungsmenü zu hoch für 720 px → kompakter.
+Screenshots unter `docs/screenshots/`. Musik ist ein generierter Platzhalter-Loop (CC0-Download
+braucht OK je Datei).
