@@ -377,3 +377,11 @@ in use at exit“ beim Beenden über `--quit-after`)
 
 **CLAUDE:** Alle vier Builds stammen jetzt aus Version 1.0.0. Export-Folie aktualisiert, Präsentation und Transkript
 neu erzeugt. Offen bleiben nur der Linux-Test (kein Rechner) und der Android-Gerätetest (kein Gerät).
+
+### 2.26 README
+> **USER:** README erstellen.
+`CMD:` Neu `README.md`: Spielumfang (Modi, Items, Tempi, Spielfelder), Screenshots, Steuerung, Builds mit Teststatus,
+Entwicklung (Tests, Autopilot-Demo, Exporte), Architektur mit Klassendiagramm, Projektstruktur, Dokumentation, Credits
+`CMD:` Aktuelle Screenshots `docs/screenshots/v1.0-*.png` (Standbilder aus dem Gameplay-Video)
+
+**CLAUDE:** Für das Repository ist noch keine Lizenz festgelegt (nur das MCP-Addon hat MIT) – Entscheidung beim User.
