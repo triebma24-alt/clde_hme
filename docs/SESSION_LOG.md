@@ -399,3 +399,12 @@ aufklappbare Abschnitte (Demo-Optionen, Projektstruktur), Ausblick als Checklist
 
 **CLAUDE:** Beschreibung, Themen und Social-Preview-Bild des GitHub-Repos lassen sich nur in den Repo-Einstellungen setzen
 (kein `gh` installiert) – Vorschlag an den User.
+
+### 2.28 GitHub-Repo-Angaben
+> **USER:** Beschreibung, Themen und Vorschaubild eintragen.
+`CMD:` Eingebauter Browser (User selbst angemeldet), About → Zahnrad: Beschreibung „Ein Arcade-Snake mit Biss – 5 kombinierbare
+Modi, 8 Items, Web/Windows/Linux/Android. Godot 4.8, entwickelt mit Claude Code.“, Themen `godot`, `godot4`, `gdscript`,
+`snake-game`, `arcade`, `game`, `html5-game`, `android-game`, `claude-code` → gespeichert und auf der Repo-Seite geprüft
+
+**CLAUDE:** Das Vorschaubild (`docs/readme/social-preview.png`) lädt der User selbst hoch (Settings → General → Social preview →
+Edit → Upload an image) – der eingebaute Browser kann keine Dateien auswählen.
