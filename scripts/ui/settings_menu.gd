@@ -32,6 +32,15 @@ func _ready() -> void:
 	left.add_child(UiKit.label(tr("SETTINGS_SFX"), 22))
 	left.add_child(_slider(GameSettings.sfx_volume, "sfx_volume"))
 
+	left.add_child(UiKit.label(tr("SETTINGS_TRACK"), 22))
+	var track := OptionButton.new()
+	for id in GameSettings.MUSIC_ORDER:
+		track.add_item(tr("TRACK_" + id.to_upper()))
+	track.select(GameSettings.MUSIC_ORDER.find(GameSettings.music_track))
+	track.item_selected.connect(func(idx: int) -> void:
+		GameSettings.set_value("music_track", GameSettings.MUSIC_ORDER[idx]))
+	left.add_child(track)
+
 	left.add_child(UiKit.label(tr("SETTINGS_LANGUAGE"), 22))
 	var lang := OptionButton.new()
 	lang.add_item("Deutsch")

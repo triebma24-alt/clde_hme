@@ -203,3 +203,23 @@ Todesursache im Game-Over-Fenster; neue Texte DE/EN
 
 **CLAUDE:** Alle drei Exporte funktionieren. Linux-Build ist erzeugt, aber auf Windows nicht startbar –
 Test zu Hause unter Linux. Hinweis: Im ausgeblendeten Browser-Panel drosselt der Browser die Bildrate.
+
+### 2.15 CC0-Musik
+> **USER:** MCP-Rückmeldung nach Editor-Neustart; 2–3 CC0-Stücke mit Titel, Quelle, Größe vorschlagen.
+`CMD:` MCP `project_get_settings` → Editor antwortet (Port 6550)
+`CMD:` Eingebauter Browser: OpenGameArt, erweiterte Suche (Musik, Lizenz CC0, nach Favoriten);
+Detailseiten von „Flowerbed Fields [Loop]“, „Happy Adventure (Loop)“, „Pixel Sprinter“ geprüft (Lizenz, Dateien, Größen)
+
+**CLAUDE:** Vorschlag: flowerbed_fields.ogg (1,7 MB), happy_adveture.mp3 (637 KB), pixel_sprinter_loop_0.ogg (563 KB);
+die 37-MB-WAV-Fassung bewusst nicht (Web-Export).
+
+> **USER:** Ja, alle drei laden
+`CMD:` `curl` → `assets/audio/music/` (Größen identisch mit OpenGameArt, `file` bestätigt Ogg Vorbis / MP3)
+`CMD:` `AudioManager`: `MUSIC_FILES`, `_select_track()` (Stream als Schleife, Wechsel ohne Neustart; Chiptune wird
+nur bei Bedarf erzeugt); `GameSettings.music_track` + `MUSIC_ORDER`; Einstellungsmenü „Musikstück“; Texte DE/EN;
+`assets/CREDITS.md` mit Titel, Urheber, Quelle, Lizenz
+`CMD:` MCP `editor_refresh` (Import), `GODOT_MCP_RUNTIME=0 … run_tests.tscn` → 67/67
+`CMD:` MCP `game_start settings.tscn`, `execute_code`: alle vier Stücke umgeschaltet → richtige Datei, `loop=true`, spielt;
+`debugger_get_log` → keine Fehler
+
+**CLAUDE:** Musik eingebunden; Standard ist „Blumenbeet“. Ob die Stücke gut klingen, muss der User per Ohr prüfen.

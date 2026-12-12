@@ -15,6 +15,9 @@ var music_volume := 0.6
 var sfx_volume := 0.8
 var language := ""
 var color_scheme := "garden"
+## Musikstück: drei CC0-Stücke oder der generierte Chiptune-Loop (AudioManager).
+const MUSIC_ORDER: Array[String] = ["flowerbed", "happy", "sprinter", "chiptune"]
+var music_track := "flowerbed"
 var fullscreen := false
 ## On-Screen-Steuerkreuz; Vorgabe: an, wenn das Gerät einen Touchscreen hat.
 var show_dpad := false
@@ -31,6 +34,9 @@ func _ready() -> void:
 	color_scheme = str(data.get("color_scheme", color_scheme))
 	if not ColorSchemes.SCHEMES.has(color_scheme):
 		color_scheme = "garden"
+	music_track = str(data.get("music_track", music_track))
+	if not MUSIC_ORDER.has(music_track):
+		music_track = "flowerbed"
 	fullscreen = bool(data.get("fullscreen", false))
 	show_dpad = bool(data.get("show_dpad", DisplayServer.is_touchscreen_available()))
 	last_config = data.get("last_config", {})
@@ -88,6 +94,7 @@ func save() -> void:
 		"sfx_volume": sfx_volume,
 		"language": language,
 		"color_scheme": color_scheme,
+		"music_track": music_track,
 		"fullscreen": fullscreen,
 		"show_dpad": show_dpad,
 		"bindings": bindings,

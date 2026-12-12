@@ -53,9 +53,9 @@ BoardView · ItemView · SnakeView     AudioManager · HUD · SaveManager
 
 | Autoload | Aufgabe |
 |---|---|
-| `GameSettings` | Lautstärken, Sprache, Farbschema, Tastenbelegung, letzte Spielkonfiguration |
+| `GameSettings` | Lautstärken, Musikstück, Sprache, Farbschema, Tastenbelegung, letzte Spielkonfiguration |
 | `SaveManager` | `user://settings.cfg`, `user://highscores.json` (ADR 0005) |
-| `AudioManager` | Busse Master/Music/SFX, synthetisierte SFX, Musik-Loop |
+| `AudioManager` | Busse Master/Music/SFX, synthetisierte SFX, Musik (3 CC0-Stücke + generierter Loop) |
 | `InputRouter` | InputMap-Aktionen, Klick relativ zum Kopf, Swipe, Gamepad |
 | `Loc` | DE/EN-Übersetzungen zur Laufzeit (`strings.gd`) |
 | `SceneRouter` | Szenenwechsel mit Überblendung, globales UI-Theme |
@@ -105,7 +105,7 @@ so bleiben Szenen diff-freundlich und von Claude gut wartbar.
   ADR-Auszüge, Gameplay-Video via Movie-Maker + ffmpeg nach OK).
 
 ## 7. Offene Punkte
-- CC0-Musik auswählen und herunterladen (OK des Users je Datei).
+- CC0-Musik: 3 Stücke eingebunden (assets/CREDITS.md), wählbar unter Einstellungen → Musikstück.
 - Android-Toolchain (nach Web/Desktop); On-Screen-Steuerkreuz ist fertig (Einstellung `show_dpad`, Vorgabe = Touchscreen vorhanden).
 - Exporte: `tools/export_all.ps1` (nur bei geschlossenem Editor) → `build/`; Web lokal testen mit
   `node tools/serve_web.js` → http://localhost:8060. Linux-Build zu Hause testen.

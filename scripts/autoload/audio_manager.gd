@@ -1,11 +1,16 @@
 extends Node
 ## Audio (ADR 0006): Busse Music/SFX, zur Laufzeit synthetisierte Soundeffekte und ein
-## generierter Chiptune-Loop als Platzhalter-Musik, bis CC0-Stücke eingebunden sind.
+## Musik: drei CC0-Stücke (assets/CREDITS.md) oder der selbst erzeugte Chiptune-Loop,
+## wählbar in den Einstellungen (GameSettings.music_track).
 
 const RATE := 22050
 const POOL_SIZE := 10
-## CC0-Musik (res://assets/audio/music/...). Leer = generierter Loop.
-const MUSIC_TRACKS: Array[String] = []
+## Dateien der CC0-Stücke; "chiptune" (GameSettings.MUSIC_ORDER) = generierter Loop.
+const MUSIC_FILES := {
+	"flowerbed": "res://assets/audio/music/flowerbed_fields.ogg",
+	"happy": "res://assets/audio/music/happy_adveture.mp3",
+	"sprinter": "res://assets/audio/music/pixel_sprinter_loop_0.ogg",
+}
 
 var _sounds: Dictionary = {}
 var _pool: Array[AudioStreamPlayer] = []
@@ -17,6 +22,7 @@ var _music_buf := PackedFloat32Array()
 var _music_step := 0
 var _music_ready := false
 var _music_wanted := false
+var _generated: AudioStreamWAV
 
 
 func _ready() -> void:
@@ -35,12 +41,10 @@ func _ready() -> void:
 	_apply_volumes()
 	GameSettings.changed.connect(func(key: String) -> void:
 		if key.ends_with("_volume"):
-			_apply_volumes())
-	if not MUSIC_TRACKS.is_empty():
-		_music.stream = load(MUSIC_TRACKS.front())
-		_music_ready = true
-	else:
-		_music_buf.resize(int(MUSIC_STEPS * _step_len()))
+			_apply_volumes()
+		elif key == "music_track":
+			_select_track())
+	_select_track()
 
 
 func play(sound: String, pitch: float = 1.0) -> void:
@@ -62,6 +66,31 @@ func play_music() -> void:
 func stop_music() -> void:
 	_music_wanted = false
 	_music.stop()
+
+
+## Lädt das eingestellte Stück als Endlosschleife; läuft gerade Musik, geht es nahtlos weiter.
+func _select_track() -> void:
+	var track := GameSettings.music_track
+	_music.stop()
+	_music_ready = false
+	if MUSIC_FILES.has(track) and ResourceLoader.exists(MUSIC_FILES[track]):
+		var stream: AudioStream = load(MUSIC_FILES[track])
+		if "loop" in stream:
+			stream.set("loop", true)
+		_music.stream = stream
+		_music_ready = true
+	elif _generated:
+		_music.stream = _generated
+		_music_ready = true
+	else:
+		# Generierten Loop stückweise über mehrere Frames rendern (siehe _process).
+		_music_step = 0
+		_music_buf = PackedFloat32Array()
+		_music_buf.resize(int(MUSIC_STEPS * _step_len()))
+		set_process(true)
+		return
+	if _music_wanted:
+		_music.play()
 
 
 func _process(_delta: float) -> void:
@@ -276,7 +305,8 @@ func _render_music_step(step: int) -> void:
 func _finish_music() -> void:
 	var total := int(MUSIC_STEPS * _step_len())
 	_music_buf.resize(total)
-	_music.stream = _to_stream(_music_buf, true)
+	_generated = _to_stream(_music_buf, true)
+	_music.stream = _generated
 	_music_buf = PackedFloat32Array()
 	_music_ready = true
 	if _music_wanted:
