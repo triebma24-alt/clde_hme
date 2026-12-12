@@ -6,6 +6,7 @@ const MAIN_MENU := "res://scenes/menus/main_menu.tscn"
 const SETUP := "res://scenes/menus/setup.tscn"
 const SETTINGS := "res://scenes/menus/settings.tscn"
 const HIGHSCORES := "res://scenes/menus/highscores.tscn"
+const HELP := "res://scenes/menus/help.tscn"
 const GAME := "res://scenes/game/game.tscn"
 
 var _fade: ColorRect

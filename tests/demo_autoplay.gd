@@ -17,6 +17,8 @@ func _ready() -> void:
 	if args.has("scheme"):
 		GameSettings.color_scheme = args["scheme"]
 		SceneRouter.apply_theme()
+	if args.has("dpad"):
+		GameSettings.show_dpad = args["dpad"] == "1"
 	if args.has("lang"):
 		Loc.set_language(args["lang"])
 	if args.has("scene"):

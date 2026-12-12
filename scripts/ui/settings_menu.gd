@@ -52,6 +52,12 @@ func _ready() -> void:
 		SceneRouter.reload())
 	left.add_child(scheme)
 
+	left.add_child(UiKit.label(tr("SETTINGS_DPAD"), 22))
+	var dpad := CheckButton.new()
+	dpad.button_pressed = GameSettings.show_dpad
+	dpad.toggled.connect(func(on: bool) -> void: GameSettings.set_value("show_dpad", on))
+	left.add_child(dpad)
+
 	if not OS.has_feature("web") and not OS.has_feature("mobile"):
 		left.add_child(UiKit.label(tr("SETTINGS_FULLSCREEN"), 22))
 		var fs := CheckButton.new()

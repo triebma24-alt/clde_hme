@@ -10,6 +10,7 @@ func _ready() -> void:
 	box.add_child(UiKit.spacer(16))
 	var play := UiKit.button(tr("MENU_PLAY"), func() -> void: SceneRouter.goto(SceneRouter.SETUP))
 	box.add_child(play)
+	box.add_child(UiKit.button(tr("MENU_HELP"), func() -> void: SceneRouter.goto(SceneRouter.HELP)))
 	box.add_child(UiKit.button(tr("MENU_HIGHSCORES"), func() -> void: SceneRouter.goto(SceneRouter.HIGHSCORES)))
 	box.add_child(UiKit.button(tr("MENU_SETTINGS"), func() -> void: SceneRouter.goto(SceneRouter.SETTINGS)))
 	if not OS.has_feature("web"):

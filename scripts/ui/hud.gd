@@ -20,6 +20,7 @@ var _ready_label: Label
 var _pause_layer: Control
 var _over_layer: Control
 var _over_title: Label
+var _over_reason: Label
 var _over_score: Label
 var _over_best: Label
 var _over_record: Label
@@ -89,6 +90,16 @@ func build(cfg: GameConfig, best: int) -> void:
 	_ready_label.add_theme_constant_override("outline_size", 8)
 	root.add_child(_ready_label)
 
+	# --- Touch-Steuerkreuz (rechts unten) ---
+	if GameSettings.show_dpad:
+		var pad := DPad.new()
+		pad.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
+		pad.offset_left = -DPad.SIZE - 24.0
+		pad.offset_top = -DPad.SIZE - 24.0
+		pad.offset_right = -24.0
+		pad.offset_bottom = -24.0
+		root.add_child(pad)
+
 	# --- Overlays ---
 	_pause_layer = _overlay(root)
 	var pbox := _overlay_box(_pause_layer)
@@ -102,6 +113,8 @@ func build(cfg: GameConfig, best: int) -> void:
 	var obox := _overlay_box(_over_layer)
 	_over_title = UiKit.title(tr("OVER_TITLE"), 52)
 	obox.add_child(_over_title)
+	_over_reason = UiKit.label("", 22, HORIZONTAL_ALIGNMENT_CENTER)
+	obox.add_child(_over_reason)
 	_over_record = UiKit.label(tr("OVER_RECORD"), 30, HORIZONTAL_ALIGNMENT_CENTER)
 	_over_record.add_theme_color_override("font_color", scheme["ui_accent"])
 	obox.add_child(_over_record)
@@ -182,6 +195,9 @@ func is_overlay_open() -> bool:
 
 func show_game_over(score: int, best: int, record: bool, reason: String) -> void:
 	_over_title.text = tr("OVER_TIME_UP") if reason == "time_up" else (tr("OVER_FULL") if reason == "board_full" else tr("OVER_TITLE"))
+	var reason_key := "OVER_REASON_" + reason.to_upper()
+	_over_reason.text = tr(reason_key)
+	_over_reason.visible = reason in ["wall", "self"]
 	_over_score.text = str(score)
 	_over_best.text = str(best)
 	_over_record.visible = record

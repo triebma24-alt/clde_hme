@@ -73,13 +73,13 @@ spiel/
 ├── addons/godot_mcp_toolkit/   # MCP-Plugin (nicht verändern)
 ├── assets/{audio,fonts}/       # Musik (CC0) + CREDITS.md
 ├── scenes/
-│   ├── menus/                  # title, main_menu, setup, settings, highscores
+│   ├── menus/                  # title, main_menu, setup, settings, highscores, help
 │   └── game/game.tscn
 ├── scripts/
 │   ├── autoload/               # game_settings, save_manager, audio_manager, input_router, loc, strings, scene_router
 │   ├── game/                   # game_config, snake_logic, maze_library, color_schemes, game, *_view
 │   ├── items/item_defs.gd
-│   └── ui/                     # ui_kit, hud, Menüskripte
+│   └── ui/                     # ui_kit, hud, dpad, item_icon, menu_background, Menüskripte
 ├── docs/adr/                   # Architecture Decision Records
 ├── docs/SESSION_LOG.md         # Fortlaufendes Sitzungsprotokoll
 ├── export_presets.cfg          # Web (ohne Threads), Windows, Linux
@@ -106,7 +106,8 @@ so bleiben Szenen diff-freundlich und von Claude gut wartbar.
 
 ## 7. Offene Punkte
 - CC0-Musik auswählen und herunterladen (OK des Users je Datei).
-- On-Screen-D-Pad für Android, Android-Toolchain (nach Web/Desktop).
+- Android-Toolchain (nach Web/Desktop); On-Screen-Steuerkreuz ist fertig (Einstellung `show_dpad`, Vorgabe = Touchscreen vorhanden).
+- Export-Templates 4.8 fehlen noch (Stand 2026-12-12, Ordner leer).
 - LibreOffice, ffmpeg für das Projektende.
 
 ## 8. Tests, Demo & Screenshots

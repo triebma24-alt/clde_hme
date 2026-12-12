@@ -86,7 +86,10 @@ func _layout() -> void:
 	var vp := get_viewport_rect().size
 	var top := Hud.BAR_HEIGHT + 24.0
 	var margin := 28.0
-	var avail := vp - Vector2(margin * 2.0, top + margin)
+	var side := margin
+	if GameSettings.show_dpad:
+		side = DPad.SIZE + 40.0 # Platz für das Steuerkreuz (symmetrisch)
+	var avail := vp - Vector2(side * 2.0, top + margin)
 	var s := Vector2(logic.size)
 	_cell = floorf(minf(avail.x / s.x, avail.y / s.y))
 	var board_px := s * _cell

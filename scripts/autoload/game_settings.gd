@@ -16,6 +16,8 @@ var sfx_volume := 0.8
 var language := ""
 var color_scheme := "garden"
 var fullscreen := false
+## On-Screen-Steuerkreuz; Vorgabe: an, wenn das Gerät einen Touchscreen hat.
+var show_dpad := false
 var bindings: Dictionary = DEFAULT_BINDINGS.duplicate(true)
 ## Letzte Spielkonfiguration (GameConfig.to_dict()).
 var last_config: Dictionary = {}
@@ -30,6 +32,7 @@ func _ready() -> void:
 	if not ColorSchemes.SCHEMES.has(color_scheme):
 		color_scheme = "garden"
 	fullscreen = bool(data.get("fullscreen", false))
+	show_dpad = bool(data.get("show_dpad", DisplayServer.is_touchscreen_available()))
 	last_config = data.get("last_config", {})
 	var saved_bindings = data.get("bindings", {})
 	if saved_bindings is Dictionary:
@@ -86,6 +89,7 @@ func save() -> void:
 		"language": language,
 		"color_scheme": color_scheme,
 		"fullscreen": fullscreen,
+		"show_dpad": show_dpad,
 		"bindings": bindings,
 		"last_config": last_config,
 	})

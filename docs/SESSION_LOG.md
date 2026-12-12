@@ -173,3 +173,20 @@ der Editor läuft (oder Ports/Token-Pfad per Env-Variable pinnen).
 **CLAUDE:** Beim Formulieren korrigiert: Auch Spiel-/Testläufe schreiben die Registry (Autoload
 `MCPRuntimeServer`, Laufzeit-Port) – die leere Kopie stammte aus einem Demo-Lauf um 14:37. Regel daher:
 aus der App nur mit `GODOT_MCP_RUNTIME=0` starten, keine Editor-/Import-/Export-Läufe bei offenem Editor.
+`CMD:` `git commit` → `46107a8 Doku: MCP-Registry-Problem …`; `git push` → ok
+
+### 2.13 Neon-Schema, Export-Templates, Ausbau
+`CMD:` MCP `save_list user://`, `save_read user://settings.cfg` → `color_scheme="neon"`, eigene Highscores des Users
+`CMD:` Terminal-Panel: `Get-ChildItem …\Godot\export_templates` → leer
+
+**CLAUDE:** Neon stammt aus den gespeicherten Einstellungen des Users (Auswahl im Einstellungsmenü) – kein
+Fehler. Export-Templates sind noch nicht installiert.
+
+`CMD:` Neu: `scripts/ui/dpad.gd` (Touch-Steuerkreuz, ein Control, Ziehen wechselt Richtung),
+`GameSettings.show_dpad` (+ Schalter in den Einstellungen), Spielfeld lässt Platz für das Kreuz;
+Anleitung `scenes/menus/help.tscn` + `scripts/ui/help_menu.gd` (alle Items, Modi, Steuerung);
+Todesursache im Game-Over-Fenster; neue Texte DE/EN
+`CMD:` MCP `editor_refresh` (Klassen-Cache), `GODOT_MCP_RUNTIME=0 … run_tests.tscn` → **67/67**
+`CMD:` MCP `game_start help.tscn` + `runtime_screenshot`; Demo mit `dpad=1` bis Game Over aufgenommen
+
+**CLAUDE:** Alles sichtbar korrekt. Demo-Läufe laufen jetzt mit `GODOT_MCP_RUNTIME=0` – MCP-Verbindung blieb stabil.

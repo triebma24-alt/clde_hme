@@ -15,6 +15,15 @@ const TABLE := {
 	"MENU_HIGHSCORES": ["Bestenliste", "High Scores"],
 	"MENU_SETTINGS": ["Einstellungen", "Settings"],
 	"MENU_QUIT": ["Beenden", "Quit"],
+	"MENU_HELP": ["Anleitung", "How to play"],
+
+	# Anleitung
+	"HELP_TITLE": ["So wird gespielt", "How to play"],
+	"HELP_ITEMS": ["Items", "Items"],
+	"HELP_MODES": ["Modi (frei kombinierbar)", "Modes (combine freely)"],
+	"HELP_CONTROLS": ["Steuerung", "Controls"],
+	"HELP_CONTROLS_TEXT": ["Pfeiltasten oder WASD · Gamepad: Steuerkreuz/Stick · Maus/Touch: neben den Kopf tippen oder wischen · Touch-Steuerkreuz in den Einstellungen · P/Esc/Start = Pause",
+			"Arrow keys or WASD · Gamepad: D-pad/stick · Mouse/touch: tap beside the head or swipe · Touch D-pad in settings · P/Esc/Start = pause"],
 
 	# Setup
 	"SETUP_TITLE": ["Neues Spiel", "New Game"],
@@ -85,7 +94,9 @@ const TABLE := {
 	"OVER_TITLE": ["Game Over", "Game Over"],
 	"OVER_TIME_UP": ["Zeit abgelaufen!", "Time's up!"],
 	"OVER_FULL": ["Spielfeld voll – Wahnsinn!", "Board full – incredible!"],
-	"OVER_RECORD": ["Neuer Rekord!", "New record!"],
+	"OVER_REASON_WALL": ["Gegen ein Hindernis gekracht!", "Crashed into an obstacle!"],
+	"OVER_REASON_SELF": ["In den eigenen Schwanz gebissen!", "Bit your own tail!"],
+	"OVER_RECORD":["Neuer Rekord!", "New record!"],
 	"OVER_RETRY": ["Nochmal", "Play again"],
 	"OVER_MENU": ["Zum Menü", "Menu"],
 
@@ -96,6 +107,7 @@ const TABLE := {
 	"SETTINGS_LANGUAGE": ["Sprache", "Language"],
 	"SETTINGS_SCHEME": ["Farbschema", "Color scheme"],
 	"SETTINGS_FULLSCREEN": ["Vollbild", "Fullscreen"],
+	"SETTINGS_DPAD": ["Touch-Steuerkreuz", "Touch D-pad"],
 	"SETTINGS_CONTROLS": ["Steuerung", "Controls"],
 	"SETTINGS_CONTROLS_HINT": ["Taste anklicken, dann neue Taste drücken.\nGamepad: Steuerkreuz/Stick, Start = Pause.",
 			"Click a key, then press the new key.\nGamepad: D-pad/stick, Start = pause."],
