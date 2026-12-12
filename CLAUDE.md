@@ -1,0 +1,110 @@
+# CLAUDE.md – „Snake Garden“ (Snake-Arcade-Projekt, Godot 4.8)
+
+> Einstiegspunkt für jede neue Claude-Code-Sitzung (Büro: Windows, zu Hause: ggf. Linux).
+> Stand: 2026-12-12 – **Projektphase: v1.0 in Entwicklung (Grundgerüst steht).**
+> Arbeitstitel des Spiels: **Snake Garden** (eigener Name, jederzeit änderbar in `project.godot`).
+
+## 1. Projektziel
+Moderner, polierter Snake-Klon, *inspiriert* von Google Snake Arcade (eigene Grafiken, Sounds,
+Namen – keine Übernahme fremder Assets). Plattformen: Web (HTML5), Windows, Linux, später Android (Querformat).
+
+## 2. Setup-Besonderheiten
+
+### Windows (Büro-Rechner)
+| Komponente | Pfad |
+|---|---|
+| Godot 4.8 stable | `D:\Claude\THG\claude-projekt\godot\Godot_v4.8-stable_win64.exe` (+ `_console.exe`) |
+| Git (portabel) | `D:\Claude\THG\claude-projekt\git\cmd\git.exe` |
+| Node.js (portabel, für MCP) | `D:\Claude\THG\claude-projekt\nodejs\` |
+| Projekt | `D:\Claude\THG\claude-projekt\spiel\` |
+| Export-Templates 4.8 | `%APPDATA%\Godot\export_templates\4.8.stable\` |
+| JDK 17 / Android-SDK | **noch nicht installiert** – geplant portabel unter `D:\Claude\THG\claude-projekt\` (ADR 0007) |
+
+Git-Identität ist **nur lokal im Repo** gesetzt (`user.name=Max`, GitHub-noreply-Adresse).
+Remote: `origin = https://github.com/triebma24-alt/clde_hme.git` (Anmeldung über Git Credential Manager).
+
+### Linux (zu Hause)
+- Godot 4.8 stable (gleiche Version!) installieren, Repo klonen, Export-Templates 4.8 installieren.
+- Git-Identität lokal setzen: `git config user.name "Max"` und noreply-Adresse wie oben.
+- `.mcp.json` enthält **Windows-Pfade** zu `npx.cmd`. Unter Linux lokal anpassen (nicht committen):
+  `"command": "npx"` und den `env.PATH`-Eintrag entfernen.
+
+### Godot-MCP-Toolkit
+- Addon: `addons/godot_mcp_toolkit/` (v1.1.2), Server-Paket `@npgamedev/godot-mcp-server@1.1.2`.
+- Editor-Plugin scannt Ports **6550–6560** und trägt sich in eine Registry ein; Autoload
+  `MCPRuntimeServer` (Ports 6570–6585) für Laufzeit-Tests. Beim Export wird das Addon automatisch
+  entfernt (Export-Stripping des Plugins).
+- Claude Code muss **im Ordner `spiel/` gestartet** werden, damit `.mcp.json` geladen wird.
+- Editor muss mit geöffnetem Projekt laufen (nicht nur der Projektmanager), sonst `CONNECT_FAILED`.
+
+## 3. Architektur
+Details in `docs/adr/`. Kernidee (ADR 0003): **Logik grid-basiert, getrennt von der Darstellung.**
+
+```
+           InputRouter (Tastatur/Maus/Touch/Gamepad → Richtung)
+                 │ direction_requested(Vector2i)
+                 ▼
+Game (Node2D) ──step() je Tick──► SnakeLogic (RefCounted, deterministisch, Seed)
+   │  prev/cur Zustand + alpha          │ Ereignisse (eat, die, spawn, effect …)
+   ▼                                    ▼
+BoardView · ItemView · SnakeView     AudioManager · HUD · SaveManager
+(nur _draw, interpolieren)
+```
+
+| Autoload | Aufgabe |
+|---|---|
+| `GameSettings` | Lautstärken, Sprache, Farbschema, Tastenbelegung, letzte Spielkonfiguration |
+| `SaveManager` | `user://settings.cfg`, `user://highscores.json` (ADR 0005) |
+| `AudioManager` | Busse Master/Music/SFX, synthetisierte SFX, Musik-Loop |
+| `InputRouter` | InputMap-Aktionen, Klick relativ zum Kopf, Swipe, Gamepad |
+| `Loc` | DE/EN-Übersetzungen zur Laufzeit (`strings.gd`) |
+| `SceneRouter` | Szenenwechsel mit Überblendung, globales UI-Theme |
+| `MCPRuntimeServer` | nur Entwicklung (Addon) |
+
+Klassen (`class_name`): `GameConfig`, `SnakeLogic`, `ItemDefs`, `MazeLibrary`, `ColorSchemes`,
+`UiKit` (UI-Bausteine), Views `BoardView`, `SnakeView`, `ItemView`, `Hud`.
+
+**Modi = Flags** (`portal`, `maze`, `turbo`, `time_attack`, `growing_wall`), frei kombinierbar;
+**Items** einzeln schaltbar (ADR 0004). Highscore-Schlüssel `modi|tempo` (ADR 0005).
+
+## 4. Projektstruktur
+```
+spiel/
+├── addons/godot_mcp_toolkit/   # MCP-Plugin (nicht verändern)
+├── assets/{audio,fonts}/       # Musik (CC0) + CREDITS.md
+├── scenes/
+│   ├── menus/                  # title, main_menu, setup, settings, highscores
+│   └── game/game.tscn
+├── scripts/
+│   ├── autoload/               # game_settings, save_manager, audio_manager, input_router, loc, strings, scene_router
+│   ├── game/                   # game_config, snake_logic, maze_library, color_schemes, game, *_view
+│   ├── items/item_defs.gd
+│   └── ui/                     # ui_kit, hud, Menüskripte
+├── docs/adr/                   # Architecture Decision Records
+├── docs/SESSION_LOG.md         # Fortlaufendes Sitzungsprotokoll
+├── export_presets.cfg          # Web (ohne Threads), Windows, Linux
+└── CLAUDE.md
+```
+Menüs bauen ihre Controls im Skript (`UiKit`), die `.tscn` enthalten nur den Wurzelknoten –
+so bleiben Szenen diff-freundlich und von Claude gut wartbar.
+
+## 5. Arbeitsregeln für Claude
+- Jede Sitzung: `docs/SESSION_LOG.md` fortführen (`> **USER:**` / `` `CMD:` `` / `**CLAUDE:**` getrennt).
+- Größere Entscheidungen als ADR in `docs/adr/NNNN-titel.md` festhalten.
+- Neue UI-Texte immer in **beiden** Sprachen in `scripts/autoload/strings.gd`.
+- Keine Signatur-Keystores oder Passwörter committen. Downloads (z. B. Musik) nur nach OK des Users.
+- Commits nur auf Wunsch des Users.
+
+## 6. Roadmap
+- **v1.0:** Einzelspieler, 5 kombinierbare Modi (+4 Labyrinth-Maps), 8 Items, 3 Tempi, 3 Grids,
+  Menüs, Einstellungen (Lautstärke, Sprache, Farbschema, Tastenbelegung), Highscores je Modus×Tempo,
+  SFX/Musik, Exporte Web/Windows/Linux, danach Android.
+- **v1.x (später, NICHT in v1.0):** Lokaler 2-Spieler-Modus (abwechselnd + gleichzeitig).
+- **v2.x (später):** Online-Multiplayer über vorhandenen eigenen Server (anderes Projekt).
+- **Projektende:** Sitzungs-Transkript `.odt`, Präsentation `.odp` (Screenshots, Klassendiagramme,
+  ADR-Auszüge, Gameplay-Video via Movie-Maker + ffmpeg nach OK).
+
+## 7. Offene Punkte
+- CC0-Musik auswählen und herunterladen (OK des Users je Datei).
+- On-Screen-D-Pad für Android, Android-Toolchain (nach Web/Desktop).
+- LibreOffice, ffmpeg für das Projektende.

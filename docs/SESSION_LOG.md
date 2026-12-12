@@ -1,0 +1,112 @@
+# Sitzungsprotokoll
+
+Format je Eintrag (für die spätere `.odt`-Erzeugung maschinell auswertbar):
+- `> **USER:**` – Eingaben des Users (zitiert/zusammengefasst)
+- `` `CMD:` `` – ausgeführte Kommandos und MCP-Aufrufe
+- `**CLAUDE:**` – Überlegungen, Entscheidungen, Aktionen
+
+---
+
+## Sitzung 1 – 2026-12-12 – Setup & Konzeptklärung
+
+### 1.1 Auftrag
+> **USER:** Projektstart Snake-Klon (inspiriert von Google Snake Arcade) in Godot 4.8 im Ordner
+> `spiel\`. Schritte: (1) 36 Godot-MCP-Tools prüfen, (2) Git mit lokalem Git einrichten und mit
+> `https://github.com/triebma24-alt/clde_hme` verknüpfen, (3) Stopp vor dem Programmieren:
+> Anforderungen analysieren, fehlende Export-Templates/Tools (Web, Android) prüfen, Rückfragen
+> stellen. Anforderungen: Web/Windows/Linux (Tastatur, Maus) + Android quer (Swipe, D-Pad,
+> Gamepad); flüssige interpolierte Schlange, Augen folgen dem Ziel, Titelbild, SFX + Musik;
+> mehrere Item-Arten und Modi/Maps; Einstellungen, Highscores je Modus; Roadmap: lokaler
+> 2-Spieler- und Online-Modus (nicht bauen); CLAUDE.md + ADRs; dieses Protokoll; am Ende
+> `.odt`-Transkript und `.odp`-Präsentation.
+
+### 1.2 MCP-Prüfung
+`CMD:` ToolSearch „godot" → keine Treffer
+`CMD:` Lesen von `.mcp.json`, `project.godot`, `addons/`
+`CMD:` `Test-NetConnection 127.0.0.1 -Port 6550` → **True**
+
+**CLAUDE:** Der Godot-Editor mit Plugin läuft (Port 6550 offen), aber die MCP-Tools sind in
+dieser Claude-Sitzung **nicht geladen**. Ursache: Die Sitzung wurde in `D:\Claude` gestartet;
+die projektbezogene `.mcp.json` liegt in `spiel\` und wird daher nicht eingelesen. Lösung: neue
+Sitzung mit Arbeitsordner `spiel\` starten (und `.mcp.json`-Server beim ersten Start freigeben).
+
+### 1.3 Git
+`CMD:` `git init -b main`
+`CMD:` `git remote add origin https://github.com/triebma24-alt/clde_hme.git`
+`CMD:` `git config core.autocrlf false` (Zeilenenden über `.gitattributes`)
+`CMD:` `git ls-remote origin` → erreichbar, Repository leer
+
+**CLAUDE:** Keine globale Git-Identität (`~/.gitconfig` fehlt) → für den ersten Commit werden
+Name/E-Mail benötigt. Push erfordert Anmeldung über Git Credential Manager (Browser).
+Angelegt: `.gitignore` (erweitert), `.gitattributes`, `CLAUDE.md`, `docs/adr/0000-vorlage.md`,
+`docs/adr/0001-adrs-verwenden.md`, dieses Protokoll.
+
+### 1.4 Export-Voraussetzungen
+`CMD:` Prüfung `%APPDATA%\Godot\export_templates`, `editor_settings-4.8.tres`, JDK, Android-SDK,
+LibreOffice/OpenOffice, ffmpeg, Python
+
+**CLAUDE:** Befund:
+- Export-Templates 4.8: **fehlen komplett** (betrifft Web, Windows, Linux, Android).
+- Android: JDK 17 und Android-SDK **fehlen** (in den Editor-Settings vorkonfigurierte Pfade
+  `%APPDATA%\Godot\java-sdk-17` bzw. `android-sdk` existieren nicht), Debug-Keystore fehlt.
+- Web: nur Templates nötig; zum lokalen Testen ein HTTP-Server (Godot-Editor „Remote Debug im
+  Browser" genügt). Für Threads-Variante wären COOP/COEP-Header nötig → Empfehlung: Single-Thread-Export.
+- Projektende: LibreOffice/OpenOffice, ffmpeg und Python **nicht installiert** (für `.odt`/`.odp`
+  und Videoschnitt später nötig bzw. hilfreich).
+- `project.godot` enthält BOM-Artefakt-Zeile `"Ã¯Â»Â¿config_version"=5`.
+
+### 1.5 Rückfragen an den User
+Siehe Chat-Antwort Sitzung 1 – Antworten werden hier nachgetragen.
+
+---
+
+## Sitzung 2 – 2026-12-12 – Neustart im Ordner `spiel\`, Status & Rückfragen
+
+### 2.1 Auftrag
+> **USER:** Gleicher Auftrag wie 1.1, jetzt mit Arbeitsordner `spiel\`: MCP-Tools prüfen,
+> Git-Remote einrichten, Export-Voraussetzungen prüfen, Rückfragen vor dem Programmieren stellen.
+
+### 2.2 MCP-Prüfung
+`CMD:` ToolSearch „godot" → **36 Tools** `mcp__godot-mcp-toolkit__*` geladen (inkl. `discover_tools` für Zusatzgruppen)
+`CMD:` `project_get_settings` → `CONNECT_FAILED` (ECONNREFUSED 127.0.0.1:6550)
+`CMD:` `Get-Process` / `Get-NetTCPConnection` → nur Fenster „Godot Engine - Projektmanager“, kein Listen-Port
+
+**CLAUDE:** MCP-Server ist jetzt angebunden. Der Editor mit geöffnetem Projekt läuft aber nicht
+(nur Projektmanager) → Plugin lauscht nicht. User muss das Projekt `spiel` im Editor öffnen.
+
+### 2.3 Git
+`CMD:` `git remote -v` → `origin` = `https://github.com/triebma24-alt/clde_hme.git` (aus Sitzung 1)
+`CMD:` `git ls-remote origin` → erreichbar, leer; `credential.helper=manager`
+`CMD:` `sed` – BOM-Artefaktzeile aus `project.godot` entfernt (Editor war geschlossen); `git add`
+
+**CLAUDE:** Initialer Stand ist gestaged, aber noch kein Commit (Git-Identität fehlt, Commit nur
+auf Wunsch des Users). Push öffnet beim ersten Mal die Browser-Anmeldung des Git Credential Managers.
+
+### 2.4 Export-Voraussetzungen (Nachprüfung)
+`CMD:` `%APPDATA%\Godot\export_templates` → Ordner vorhanden, **leer**; `JAVA_HOME`/`ANDROID_HOME` leer, kein `java`
+
+**CLAUDE:** Unverändert zu 1.4. Zusätzlich: `project.godot` nutzt Renderer **Forward+** – der
+Web-Export unterstützt nur **Compatibility** (OpenGL/WebGL2) → Umstellung empfohlen (Rückfrage).
+
+### 2.5 Rückfragen
+Siehe Chat-Antwort Sitzung 2 – Antworten werden hier nachgetragen.
+
+### 2.6 Antworten des Users
+> **USER:** Projekt ist im Editor geöffnet, Export-Templates werden heruntergeladen.
+> (1) Git nur lokal: Name „Max“, E-Mail `traubma24@…` oder GitHub-noreply; danach Commit + Push.
+> (2) Compatibility-Renderer + Web ohne Threads als ADR. (3) Android später, nach Web/Win/Linux;
+> dann JDK 17 + SDK portabel. (4) Alle 8 Items; Bombe nur moderater Abzug. (5) Alle Modi,
+> Labyrinth mit 4 Maps, Modi + Items frei kombinierbar. (6) 3 Tempi, 3 Grids; Highscores nach
+> Modus × Tempo, Grid als Info. (7) Hell-grünes Schachbrett als Standard, umschaltbar (Neon/Dunkel);
+> CC0-Musik erlaubt, SFX per Code. (8) DE/EN umschaltbar. (9) Klick/Tap relativ zum Kopf + Wischen.
+> (10) Movie-Maker + ffmpeg am Ende nach OK. → Entscheidungen festhalten, Commit/Push, loslegen.
+
+### 2.7 Umsetzung Dokumentation & Git
+`CMD:` `curl https://api.github.com/users/triebma24-alt` → ID für noreply-Adresse
+`CMD:` `git config user.name "Max"`; `git config user.email "<id>+triebma24-alt@users.noreply.github.com"`
+`CMD:` ADRs 0002–0007 angelegt, `CLAUDE.md` neu gefasst
+
+**CLAUDE:** Für das öffentliche Repo die **noreply-Adresse** gewählt (schützt die private E-Mail,
+Commits werden trotzdem dem GitHub-Konto zugeordnet). Modi als kombinierbare Flags umgesetzt
+(„keiner gewählt = Klassisch“) – entspricht dem Mix-Gedanken von Google Snake ohne Klassenexplosion.
+Arbeitstitel „Snake Garden“ (eigener Name).

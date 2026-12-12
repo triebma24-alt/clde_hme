@@ -1,0 +1,18 @@
+# Einheitliche Zeilenenden für Windows/Linux-Weiterarbeit
+* text=auto eol=lf
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# Binärdateien
+*.png binary
+*.jpg binary
+*.webp binary
+*.ogg binary
+*.wav binary
+*.mp3 binary
+*.ttf binary
+*.otf binary
+*.odt binary
+*.odp binary
+*.mp4 binary
+*.webm binary

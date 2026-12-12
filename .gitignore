@@ -1,0 +1,22 @@
+# Godot 4+ specific ignores
+.godot/
+/android/
+
+# Export-Ausgaben (werden lokal gebaut, nicht versioniert)
+/build/
+*.apk
+*.aab
+*.pck
+*.exe
+*.x86_64
+
+# Signatur-Schlüssel niemals committen
+*.keystore
+*.jks
+export_credentials.cfg
+
+# Betriebssystem / Editoren
+.DS_Store
+Thumbs.db
+*.tmp
+.vscode/
