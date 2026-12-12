@@ -20,6 +20,8 @@ Namen – keine Übernahme fremder Assets). Plattformen: Web (HTML5), Windows, L
 | Export-Templates 4.8 | `%APPDATA%\Godot\export_templates\4.8.stable\` |
 | JDK 17 (Temurin 17.0.21.1) | `D:\Claude\THG\claude-projekt\jdk17\` |
 | Android-SDK | `D:\Claude\THG\claude-projekt\android-sdk\` (cmdline-tools, platform-tools 37.0.3, build-tools 36.1.0, platforms/android-36) |
+| LibreOffice 26.2.7 (administrativ entpackt) | `D:\Claude\THG\claude-projekt\libreoffice\program\soffice.com` – Profil: `…\libreoffice-profile\` |
+| ffmpeg 9.1 (gyan.dev essentials) | `D:\Claude\THG\claude-projekt\ffmpeg\bin\` (`ffmpeg`, `ffprobe`) |
 
 Android-Hinweise (2026-12-12):
 - Pfade stehen in den **Godot-Editoreinstellungen** (Export → Android → Java/Android SDK Path), nicht im Projekt.
@@ -116,10 +118,13 @@ so bleiben Szenen diff-freundlich und von Claude gut wartbar.
 
 ## 7. Offene Punkte
 - CC0-Musik: 3 Stücke eingebunden (assets/CREDITS.md), wählbar unter Einstellungen → Musikstück.
-- Android: Toolchain eingerichtet (Abschnitt 2), Debug-APK exportiert (2026-12-12), Gerätetest steht aus (derzeit kein Gerät; Alternative Emulator); On-Screen-Steuerkreuz ist fertig (Einstellung `show_dpad`, Vorgabe = Touchscreen vorhanden).
+- Android: Toolchain eingerichtet (Abschnitt 2), Debug-APK exportiert (2026-12-12), Gerätetest steht aus – bewusst bis zu einem echten Gerät verschoben (kein Emulator); On-Screen-Steuerkreuz ist fertig (Einstellung `show_dpad`, Vorgabe = Touchscreen vorhanden).
 - Exporte: `tools/export_all.ps1` (nur bei geschlossenem Editor) → `build/`; Web lokal testen mit
-  `node tools/serve_web.js` → http://localhost:8060. Linux-Build zu Hause testen.
-- LibreOffice, ffmpeg für das Projektende.
+  `node tools/serve_web.js` → http://localhost:8060. **Linux-Build: ungetestet** (kein Linux-Rechner verfügbar; nur erzeugt).
+- Projektende (`docs/projektende/`): Transkript `.odt` aus `docs/SESSION_LOG.md`, Präsentation `.odp`, Gameplay-Video `.mp4`;
+  vorher Spielversion auf 1.0.0. LibreOffice headless immer mit
+  `-env:UserInstallation=file:///D:/Claude/THG/claude-projekt/libreoffice-profile` (portables Profil); Schriften liegen in
+  `libreoffice\share\fonts\truetype\` (aus dem MSI-Ordner `Fonts\` kopiert, nicht in Windows installiert).
 
 ## 8. Tests, Demo & Screenshots
 - **Logik-Tests + Kompilierprüfung aller Skripte** (headless, ~5 s):

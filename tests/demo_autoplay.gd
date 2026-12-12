@@ -3,6 +3,7 @@ extends Node
 ## Für Screenshots und das Gameplay-Video (Movie-Maker), z. B.:
 ##   godot --path . res://tests/demo_autoplay.tscn --write-movie out.png --fixed-fps 30 --quit-after 900 -- modes=portal items=all scheme=garden grid=medium speed=normal
 ## Optionen: modes=a,b  maze=1..4  speed=slow|normal|fast  grid=small|medium|large  scheme=garden|neon|night  scene=<res-Pfad>
+##           track=flowerbed|happy|sprinter|chiptune  lang=de|en  dpad=0|1  seed=<zahl>
 
 var _game: Node
 var _last_tick := -1
@@ -21,9 +22,11 @@ func _ready() -> void:
 		GameSettings.show_dpad = args["dpad"] == "1"
 	if args.has("lang"):
 		Loc.set_language(args["lang"])
-	if args.has("scene"):
-		add_child(load(args["scene"]).instantiate())
-		return
+	if args.has("track"):
+		# set() statt set_value(): Demo-Läufe speichern keine Einstellungen
+		GameSettings.music_track = args["track"]
+		GameSettings.changed.emit("music_track")
+	# Spielkonfiguration auch für Menü-Szenen setzen (das Setup zeigt sie an)
 	var cfg := GameConfig.new()
 	if args.has("modes") and args["modes"] != "":
 		for m in str(args["modes"]).split(","):
@@ -33,6 +36,14 @@ func _ready() -> void:
 	cfg.grid = args.get("grid", "medium")
 	cfg.rng_seed = int(args.get("seed", "12345"))
 	GameSettings.last_config = cfg.to_dict()
+	if args.has("scene"):
+		var inst: Node = load(args["scene"]).instantiate()
+		# Dieser Knoten ist kein Control: die Theme-Vererbung von der Wurzel endet hier,
+		# also das globale UI-Theme direkt an die Menü-Szene hängen (wie beim echten Szenenwechsel).
+		if inst is Control:
+			inst.theme = get_tree().root.theme
+		add_child(inst)
+		return
 	_game = load(SceneRouter.GAME).instantiate()
 	add_child(_game)
 

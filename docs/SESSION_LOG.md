@@ -293,3 +293,38 @@ in `icon.xml`) – harmlos. Gerätetest steht aus (USB-Debugging, Bestätigung a
 
 **CLAUDE:** Gerätetest der APK verschoben, bis ein Gerät da ist (Alternative: Android-Emulator, braucht weitere
 Downloads nach OK des Users).
+
+> **USER:** Auf Gerät warten. Kein Linux-Rechner zum Testen → Linux-Build als ungetesteten Export vermerken; Android-Test
+bis zu einem echten Gerät liegen lassen. Nächstes Ziel: Aufbau für Transkript (.odt), Präsentation (.odp), Gameplay-Video.
+
+**CLAUDE:** Linux-Build und Android-APK in CLAUDE.md als „erzeugt, ungetestet“ vermerkt.
+
+### 2.21 Werkzeuge fürs Projektende
+`CMD:` Download-Details ermittelt: LibreOffice-Versionsliste (download.documentfoundation.org), HEAD-Anfragen für Größen,
+SHA-256 von TDF und gyan.dev
+
+> **USER:** Download von LibreOffice 26.2.7 (356 MB) und ffmpeg 9.1 (114 MB) freigegeben, SHA-256 prüfen, portabel entpacken.
+Einverstanden: SESSION_LOG als Transkript-Quelle, Ablage `docs/projektende/`, Spielversion 1.0.0 vor der finalen Aufnahme.
+`CMD:` `curl` → `LibreOffice_26.2.7_Win_x86-64.msi`, `ffmpeg-9.1-essentials_build.zip`; SHA-256 beider Dateien ✔
+`CMD:` ffmpeg → `D:\Claude\THG\claude-projekt\ffmpeg\` (Version 9.1, Encoder libx264 + aac vorhanden)
+`CMD:` `msiexec /a … /qn TARGETDIR=D:\Claude\THG\claude-projekt\libreoffice` (administrative Installation = nur entpacken) → Exit 0;
+Schriften aus `Fonts\` nach `share\fonts\truetype\` kopiert
+`CMD:` Test: `soffice.com -env:UserInstallation=… --headless --convert-to pdf|odt test.fodt` → PDF bettet
+LiberationSerif-Italic und LiberationMono ein ✔
+
+**CLAUDE:** Werkzeugkette steht. Dokumente werden als flaches ODF (`.fodt`/`.fodp`) per Node-Skript erzeugt und mit
+LibreOffice in `.odt`/`.odp` + Kontroll-PDF umgewandelt.
+
+### 2.22 Version 1.0.0 und Gameplay-Video
+> **USER:** Spielversion per MCP auf 1.0.0; Gameplay-Video (Movie Maker mit Ton, Schnitt per ffmpeg, MP4 1280×720).
+`CMD:` MCP `project_set_setting application/config/version = "1.0.0"` (vorher 0.1.0)
+`CMD:` `tests/demo_autoplay.gd`: neue Option `track=` (Musikstück, ohne zu speichern)
+`CMD:` Probe: `--write-movie build/video/probe.avi --fixed-fps 30 --quit-after 90` → MJPEG 1280×720 + PCM 48 kHz, Musik hörbar
+`CMD:` Neu `tools/projektende/make_video.sh`: 7 Szenen (Titel, Setup, Klassisch, Anleitung, Neon Portal+Labyrinth,
+Nacht Zeitangriff, Turbo+Mauer) → je AVI → ffmpeg (H.264 CRF 20, AAC 160k, 0,4 s Ein-/Ausblendung) → concat
+→ `docs/projektende/snake-garden-gameplay.mp4`
+`CMD:` Prüfung per Kontaktabzug (12 Bilder): Setup/Anleitung mit dunklen Standard-Knöpfen
+
+**CLAUDE:** Ursache nur in der Demo: Menü als Kind eines einfachen `Node` → Theme-Vererbung von der Wurzel bricht ab.
+Fix: Theme direkt an die Menü-Instanz; Spielkonfiguration wird jetzt auch für Menü-Szenen gesetzt (Setup zeigt „Portal + Turbo“).
+`CMD:` Neuaufnahme → 78 s, 5,5 MB, H.264 1280×720 @ 30 fps + AAC 48 kHz; Tests 67/67
