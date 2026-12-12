@@ -345,3 +345,21 @@ Vorspann entfällt (Legende steht auf dem Deckblatt), Silbentrennung in Code-Abs
 **CLAUDE:** Ergebnis: 12 Seiten A4 – Deckblatt mit Kennzahlen und Legende, verlinktes Inhaltsverzeichnis, je Kategorie
 eigene Schrift (User: Liberation Serif kursiv, Befehl/MCP: Liberation Mono, Claude: Liberation Sans), Fußzeile
 „Seite N von M“. Neu erzeugen mit `node tools/projektende/make_transcript.js`.
+
+### 2.24 Abschlusspräsentation (.odp)
+> **USER:** Transkript committen und zusammen mit `f6c18d2` pushen; danach Präsentation mit SVG-Klassendiagramm,
+Screenshots, ADR-Auszügen, Export-Status und eingebettetem Gameplay-Video.
+`CMD:` `git commit` → `46c6dd0 Sitzungstranskript (.odt + Kontroll-PDF) und Generator`; `git push` → `49074c2..46c6dd0`
+`CMD:` Neu `tools/projektende/class_diagram.js` → `docs/projektende/snake-garden-klassendiagramm.svg` (Autoloads, Game,
+SnakeLogic, GameConfig, Views, Hud, Hilfsklassen; Komposition, Abhängigkeiten, Signale); Sichtprüfung als PNG →
+Beschriftungen und Linienführung korrigiert
+`CMD:` `GODOT_MCP_RUNTIME=0 … run_tests.tscn` → 67/67 (Zahl für die Folie „Qualitätssicherung“)
+`CMD:` Neu `tools/projektende/make_presentation.js`: zieht Standbilder per ffmpeg aus dem Gameplay-Video, schreibt die
+`.odp` direkt als ZIP (flaches ODF kann kein Video einbetten) → `docs/projektende/snake-garden-praesentation.odp` + PDF
+`CMD:` PyUNO-Prüfung: Video-Form auf Folie 13 mit `MediaURL = vnd.sun.star.Package:Media/snake-garden-gameplay.mp4` ✔ (eingebettet)
+`CMD:` Sichtprüfung aller 14 Folien (`render_pages.py`): Item-Liste mit Tabulator brach falsch um → Tabelle; Diagramm
+ragte in die Fußzeile; letzter Ablauf-Kasten brach um; Artefakt-Spalte zu schmal; Titel-Band halbtransparent → deckend
+
+**CLAUDE:** 14 Folien (16:9): Titel, Projektziel, Spielumfang, Spielszenen, Items, Klassendiagramm, ADR 0003, ADR 0004,
+weitere ADRs, Qualitätssicherung, Export-Status, Werkzeugkette, Video, Fazit. Die Export-Folie sagt offen, dass die
+Builds noch vom Stand vor 1.0.0 stammen (APK versionName 0.1.0) – Neuexport mit `tools/export_all.ps1` steht aus.
