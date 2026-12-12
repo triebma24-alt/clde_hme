@@ -80,7 +80,7 @@ Klassen (`class_name`): `GameConfig`, `SnakeLogic`, `ItemDefs`, `MazeLibrary`, `
 ```
 spiel/
 ├── addons/godot_mcp_toolkit/   # MCP-Plugin (nicht verändern)
-├── assets/{audio,fonts}/       # Musik (CC0) + CREDITS.md
+├── assets/{audio,fonts,icons}/ # Musik (CC0), Launcher-/Projekt-Icons + CREDITS.md
 ├── scenes/
 │   ├── menus/                  # title, main_menu, setup, settings, highscores, help
 │   └── game/game.tscn
@@ -91,7 +91,8 @@ spiel/
 │   └── ui/                     # ui_kit, hud, dpad, item_icon, menu_background, Menüskripte
 ├── docs/adr/                   # Architecture Decision Records
 ├── docs/SESSION_LOG.md         # Fortlaufendes Sitzungsprotokoll
-├── export_presets.cfg          # Web (ohne Threads), Windows, Linux
+├── export_presets.cfg          # Web (ohne Threads), Windows, Linux, Android (APK, Debug-Signatur)
+├── tools/                      # export_all.ps1, serve_web.js, icon_maker.tscn (Icons neu erzeugen)
 └── CLAUDE.md
 ```
 Menüs bauen ihre Controls im Skript (`UiKit`), die `.tscn` enthalten nur den Wurzelknoten –
@@ -138,3 +139,13 @@ so bleiben Szenen diff-freundlich und von Claude gut wartbar.
   Exporte: im Editor (Projekt → Exportieren) oder bei **geschlossenem** Editor per Kommandozeile.
 - Behebung, falls es doch passiert: die App-Kopie `projects.json` umbenennen (nur nach OK des Users;
   2026-12-12 als `projects.json.app-copy-backup` geschehen), danach ist die echte Datei wieder sichtbar.
+
+## 9. Android-Export
+- Preset „Android“: Paket `io.github.triebma24alt.snakegarden` (nach Veröffentlichung unveränderlich), APK aus fertiger
+  Vorlage (kein Gradle), arm64-v8a + armeabi-v7a, Vollbild (immersive), Querformat über `display/window/handheld/orientation=4`.
+- Signatur: Debug-Keystore des Editors (`%APPDATA%\Godot\keystores\debug.keystore`, Alias `androiddebugkey`) – nichts im Repo.
+  Release-Keystore erst für Play Store (AAB braucht Gradle + NDK), niemals committen.
+- Icons: `assets/icons/` (192 px Haupticon, 432 px adaptiv Vorder-/Hintergrund/monochrom, 512 px Projekt-Icon),
+  erzeugt mit `Godot_…_console.exe --path . res://tools/icon_maker.tscn` (nicht headless; bei offenem Editor `GODOT_MCP_RUNTIME=0`).
+- Wird `export_presets.cfg` außerhalb des Editors geändert, Editor vor dem Öffnen des Export-Dialogs neu starten –
+  sonst überschreibt er die Datei mit seinem alten Stand.

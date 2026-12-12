@@ -260,3 +260,15 @@ vorher `C:/Users/traub/AppData/Roaming/Godot/java-sdk-17` bzw. `…/android-sdk`
 `CMD:` Terminal-Panel: `Select-String editor_settings-4.8.tres` → beide Pfade in der echten Datei gespeichert
 
 **CLAUDE:** Android-Toolchain vollständig eingerichtet; Verhalten der Android CLI in CLAUDE.md (Abschnitt 2) dokumentiert.
+
+### 2.19 Android-Preset und Launcher-Icons
+> **USER:** Preset mit `io.github.triebma24alt.snakegarden`, Querformat, Debug-Signatur; Launcher-Icons (192 px, 432 px adaptiv) im Stil der Schlange.
+`CMD:` MCP `execute_code` (editor): Debug-Keystore `%APPDATA%\Godot\keystores\debug.keystore` / `androiddebugkey` vorhanden
+`CMD:` Neu `tools/icon_maker.gd/.tscn`: zeichnet die Schlange mit `ColorSchemes`/`ItemPainter` wie im Spiel in SubViewports;
+Hauptsymbol mit abgerundetem Rahmen (Pixelmaske); `GODOT_MCP_RUNTIME=0 … --path . res://tools/icon_maker.tscn` → 5 PNGs in `assets/icons/`
+`CMD:` 2. Durchgang: Karomuster am Rand, „Doppelkopf“-Hals und Safe-Zone korrigiert; Messung: äußerster Pixel 129,5 px vom Mittelpunkt (Safe-Zone 132) ✔
+`CMD:` `export_presets.cfg`: `[preset.3]` Android (APK ohne Gradle, arm64-v8a + armeabi-v7a, immersive, Icons, Debug-Signatur aus Editoreinstellungen)
+`CMD:` MCP `editor_refresh`, `project_set_setting application/config/icon = res://assets/icons/icon_main_512.png`; Tests 67/67
+
+**CLAUDE:** Preset und Icons fertig. Editor hat die Presets noch im alten Stand im Speicher → vor Export-Dialog bzw. für den
+APK-Export Editor neu starten oder schließen (CLI-Export). Hinweise in CLAUDE.md Abschnitt 9.
