@@ -88,14 +88,22 @@ spiel/
 │   └── game/game.tscn
 ├── scripts/
 │   ├── autoload/               # game_settings, save_manager, audio_manager, input_router, loc, strings, scene_router
-│   ├── game/                   # game_config, snake_logic, maze_library, color_schemes, game, *_view
-│   ├── items/item_defs.gd
-│   └── ui/                     # ui_kit, hud, dpad, item_icon, menu_background, Menüskripte
+│   ├── logic/                  # snake_logic, game_config (reine Spiellogik, RefCounted)
+│   ├── data/                   # item_defs, maze_library, color_schemes (statische Definitionen)
+│   ├── game/                   # game (Spielszene), hud
+│   │   └── views/              # board_view, snake_view, item_view, fx_view, item_painter
+│   └── ui/                     # ui_kit, dpad, item_icon (Bausteine)
+│       └── menus/              # Menüskripte + menu_background
+├── tests/                      # run_tests, demo_autoplay (nicht im Export)
 ├── docs/adr/                   # Architecture Decision Records
 ├── docs/SESSION_LOG.md         # Fortlaufendes Sitzungsprotokoll
 ├── docs/readme/                # Banner, Gameplay-GIF, Social-Preview für README/GitHub
+├── docs/screenshots/           # v1.0-Bilder (README); ältere Stände in archiv/
 ├── export_presets.cfg          # Web (ohne Threads), Windows, Linux, Android (APK, Debug-Signatur)
-├── tools/                      # export_all.ps1, serve_web.js, icon_maker.tscn (Icons neu erzeugen)
+├── tools/
+│   ├── build/                  # export_all.ps1, serve_web.js
+│   ├── icons/                  # icon_maker.tscn (Icons neu erzeugen)
+│   └── projektende/            # Transkript, Präsentation, Klassendiagramm, Video
 └── CLAUDE.md
 ```
 Menüs bauen ihre Controls im Skript (`UiKit`), die `.tscn` enthalten nur den Wurzelknoten –
@@ -120,8 +128,8 @@ so bleiben Szenen diff-freundlich und von Claude gut wartbar.
 ## 7. Offene Punkte
 - CC0-Musik: 3 Stücke eingebunden (assets/CREDITS.md), wählbar unter Einstellungen → Musikstück.
 - Android: Toolchain eingerichtet (Abschnitt 2), Debug-APK exportiert (2026-12-12), Gerätetest steht aus – bewusst bis zu einem echten Gerät verschoben (kein Emulator); On-Screen-Steuerkreuz ist fertig (Einstellung `show_dpad`, Vorgabe = Touchscreen vorhanden).
-- Exporte: `tools/export_all.ps1` (nur bei geschlossenem Editor) → `build/`; Web lokal testen mit
-  `node tools/serve_web.js` → http://localhost:8060. **Linux-Build: ungetestet** (kein Linux-Rechner verfügbar; nur erzeugt).
+- Exporte: `tools/build/export_all.ps1` (nur bei geschlossenem Editor) → `build/`; Web lokal testen mit
+  `node tools/build/serve_web.js` → http://localhost:8060. **Linux-Build: ungetestet** (kein Linux-Rechner verfügbar; nur erzeugt).
 - Projektende (`docs/projektende/`): Transkript `.odt` aus `docs/SESSION_LOG.md` (`node tools/projektende/make_transcript.js` → `.odt` + Kontroll-PDF;
   Seiten als PNG prüfen: `libreoffice\program\python.exe -I tools/projektende/render_pages.py <pdf> <ordner>`), Präsentation `.odp`,
   Gameplay-Video `.mp4` (`bash tools/projektende/make_video.sh`); Klassendiagramm `node tools/projektende/class_diagram.js`;
@@ -155,8 +163,8 @@ so bleiben Szenen diff-freundlich und von Claude gut wartbar.
 - Signatur: Debug-Keystore des Editors (`%APPDATA%\Godot\keystores\debug.keystore`, Alias `androiddebugkey`) – nichts im Repo.
   Release-Keystore erst für Play Store (AAB braucht Gradle + NDK), niemals committen.
 - Icons: `assets/icons/` (192 px Haupticon, 432 px adaptiv Vorder-/Hintergrund/monochrom, 512 px Projekt-Icon),
-  erzeugt mit `Godot_…_console.exe --path . res://tools/icon_maker.tscn` (nicht headless; bei offenem Editor `GODOT_MCP_RUNTIME=0`).
+  erzeugt mit `Godot_…_console.exe --path . res://tools/icons/icon_maker.tscn` (nicht headless; bei offenem Editor `GODOT_MCP_RUNTIME=0`).
 - Projekteinstellung `rendering/textures/vram_compression/import_etc2_astc=true` ist Pflicht für Android.
-- CLI-Export nur im Terminal-Panel/normaler PowerShell (echte `%APPDATA%`-Editoreinstellungen), z. B. `tools/export_all.ps1`.
+- CLI-Export nur im Terminal-Panel/normaler PowerShell (echte `%APPDATA%`-Editoreinstellungen), z. B. `tools/build/export_all.ps1`.
 - Wird `export_presets.cfg` außerhalb des Editors geändert, Editor vor dem Öffnen des Export-Dialogs neu starten –
   sonst überschreibt er die Datei mit seinem alten Stand.

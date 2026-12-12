@@ -292,7 +292,7 @@ slide("Export-Status", [
 	tableRow(2.7, [[1.2, 3.9, "Plattform"], [5.15, 10.0, "Artefakt"], [15.2, 11.6, "Status"]], true),
 	...exp.map(([p, a, s, k], i) => [[1.2, 3.9, p, "grTd", "PTdBold"], [5.15, 10.0, a, "grTd", "PTd"], [15.2, 11.6, s, k === "ok" ? "grOk" : "grWarn", "PTd"]]
 		.map(([x, w, t, gs, ps]) => box(x, 3.75 + i * 1.2, w, 1.15, `<text:p text:style-name="${ps}">${md(t)}</text:p>`, gs)).join("")),
-	card(1.2, 8.85, 25.6, 2.6, "Stand", `Alle vier Builds am ${DATE_DE} mit \`tools/export_all.ps1\` aus Version 1.0.0 neu erzeugt (Web, Windows, Linux als Release, Android als signierter Debug-Build).`, "grCardGreen"),
+	card(1.2, 8.85, 25.6, 2.6, "Stand", `Alle vier Builds am ${DATE_DE} mit \`tools/build/export_all.ps1\` aus Version 1.0.0 neu erzeugt (Web, Windows, Linux als Release, Android als signierter Debug-Build).`, "grCardGreen"),
 	box(1.2, 11.8, 25.6, 2.3, bullets([
 		"Android-Paket `io.github.triebma24alt.snakegarden`, Querformat, minSdk 24 / targetSdk 36, ohne Berechtigungen",
 		"Play Store später: Release-Keystore (nie im Repo) und AAB über Gradle + NDK",

@@ -34,4 +34,4 @@ groß 23×19).
 
 ## Konsequenzen
 - Highscore-Schlüssel siehe ADR 0005.
-- Balancing-Werte liegen zentral in `scripts/items/item_defs.gd` bzw. `game_config.gd`.
+- Balancing-Werte liegen zentral in `scripts/data/item_defs.gd` bzw. `game_config.gd`.

@@ -1,7 +1,7 @@
 # Credits / Lizenzen
 
-- Grafik: alle Formen per Code gezeichnet (`scripts/game/item_painter.gd` u. a.) – eigenes Werk.
-- Icons (`icons/`): mit `tools/icon_maker.tscn` aus denselben Zeichenfunktionen erzeugt – eigenes Werk.
+- Grafik: alle Formen per Code gezeichnet (`scripts/game/views/item_painter.gd` u. a.) – eigenes Werk.
+- Icons (`icons/`): mit `tools/icons/icon_maker.tscn` aus denselben Zeichenfunktionen erzeugt – eigenes Werk.
 - Soundeffekte: zur Laufzeit synthetisiert (`scripts/autoload/audio_manager.gd`) – eigenes Werk.
 - Musik (wählbar in den Einstellungen):
 

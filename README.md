@@ -87,7 +87,7 @@ Außerdem gibt es:
 
 ## ▶️ Spielen
 
-Die Builds landen in `build/`. Sie sind nicht im Repository und werden mit [`tools/export_all.ps1`](tools/export_all.ps1) erzeugt.
+Die Builds landen in `build/`. Sie sind nicht im Repository und werden mit [`tools/build/export_all.ps1`](tools/build/export_all.ps1) erzeugt.
 
 | Plattform | Datei | Status |
 |---|---|---|
@@ -99,7 +99,7 @@ Die Builds landen in `build/`. Sie sind nicht im Repository und werden mit [`too
 Web-Build lokal starten (Node.js nötig), danach `http://localhost:8060` öffnen:
 
 ```powershell
-node tools/serve_web.js 8060
+node tools/build/serve_web.js 8060
 ```
 
 APK auf ein per USB verbundenes Android-Gerät installieren:
@@ -123,7 +123,7 @@ Godot_v4.8-stable_win64.exe --path . --editor
 Godot_v4.8-stable_win64_console.exe --headless --path . res://tests/run_tests.tscn
 
 # Alle Exporte erzeugen (bei geschlossenem Editor)
-& .\tools\export_all.ps1
+& .\tools\build\export_all.ps1
 ```
 
 <details>
@@ -161,11 +161,17 @@ Optionen nach `--`:
 ├── scenes/                     # Menüs und Spielszene (Controls werden im Skript aufgebaut)
 ├── scripts/
 │   ├── autoload/               # globale Dienste: Einstellungen, Speichern, Audio, Eingabe, Sprache, Szenen
-│   ├── game/                   # Logik, Konfiguration, Labyrinthe, Farbschemata, Views
-│   ├── items/                  # Item-Definitionen
-│   └── ui/                     # HUD, Menüs, UI-Bausteine, Steuerkreuz
+│   ├── logic/                  # Spiellogik und Konfiguration (deterministisch, ohne Darstellung)
+│   ├── data/                   # Item-Definitionen, Labyrinthe, Farbschemata
+│   ├── game/                   # Spielszene und HUD
+│   │   └── views/              # Zeichnen von Spielfeld, Schlange, Items, Effekten
+│   └── ui/                     # UI-Bausteine, Steuerkreuz
+│       └── menus/              # Titel, Hauptmenü, Setup, Einstellungen, Highscores, Anleitung
 ├── tests/                      # Logik-Tests und Autopilot-Demo (nicht im Export)
-├── tools/                      # Export-Skript, Web-Testserver, Icon-Generator, Projektende-Generatoren
+├── tools/
+│   ├── build/                  # Export-Skript, Web-Testserver
+│   ├── icons/                  # Icon-Generator
+│   └── projektende/            # Transkript, Präsentation, Klassendiagramm, Video
 └── docs/                       # ADRs, Sitzungsprotokoll, Screenshots, Abschlussdokumente
 ```
 

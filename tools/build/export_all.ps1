@@ -2,13 +2,13 @@
 # Nur bei GESCHLOSSENEM Godot-Editor ausführen (sonst geht dessen MCP-Registry-Eintrag verloren).
 # Im Terminal-Panel bzw. einer normalen PowerShell starten (nicht aus der Claude-App heraus): Android braucht die
 # echten Editoreinstellungen unter %APPDATA% (SDK-Pfade, Debug-Keystore).
-# Aufruf aus dem Projektordner:  & .\tools\export_all.ps1  [-Debug]
+# Aufruf aus dem Projektordner:  & .\tools\build\export_all.ps1  [-Debug]
 param(
     [switch]$Debug,
     [string]$Godot = "D:\Claude\THG\claude-projekt\godot\Godot_v4.8-stable_win64_console.exe"
 )
 $ErrorActionPreference = "Stop"
-$project = Split-Path -Parent $PSScriptRoot
+$project = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
 Set-Location $project
 
 $mode = if ($Debug) { "--export-debug" } else { "--export-release" }

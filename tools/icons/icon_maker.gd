@@ -1,7 +1,7 @@
 extends Node
 ## Erzeugt die Launcher-Icons (Android + Projekt-Icon) im Stil der Spiel-Schlange.
 ## Aufruf (nicht headless, braucht einen Renderer; bei laufendem Editor mit GODOT_MCP_RUNTIME=0):
-##   Godot_v4.8-stable_win64_console.exe --path . res://tools/icon_maker.tscn
+##   Godot_v4.8-stable_win64_console.exe --path . res://tools/icons/icon_maker.tscn
 ## Ausgabe: res://assets/icons/*.png
 
 const OUT := "res://assets/icons/"

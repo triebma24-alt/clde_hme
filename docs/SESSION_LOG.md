@@ -406,5 +406,20 @@ aufklappbare Abschnitte (Demo-Optionen, Projektstruktur), Ausblick als Checklist
 Modi, 8 Items, Web/Windows/Linux/Android. Godot 4.8, entwickelt mit Claude Code.“, Themen `godot`, `godot4`, `gdscript`,
 `snake-game`, `arcade`, `game`, `html5-game`, `android-game`, `claude-code` → gespeichert und auf der Repo-Seite geprüft
 
-**CLAUDE:** Das Vorschaubild (`docs/readme/social-preview.png`) lädt der User selbst hoch (Settings → General → Social preview →
-Edit → Upload an image) – der eingebaute Browser kann keine Dateien auswählen.
+`CMD:` Vorschaubild `docs/readme/social-preview.png` über Claude in Chrome (Datei-Upload) unter Settings → General →
+Social preview hochgeladen – der eingebaute Browser kann keine Dateien auswählen; nach Neuladen geprüft
+
+**CLAUDE:** Beschreibung, Themen und Vorschaubild sind gesetzt.
+
+### 2.29 Ordnerstruktur aufgeräumt
+> **USER:** Die Ordner im Repository schöner sortieren (Vorschlag vorab, dann Bestätigung).
+`CMD:` `git mv` (Historie bleibt, .uid-Dateien wandern mit): `scripts/logic/` (snake_logic, game_config),
+`scripts/data/` (item_defs, maze_library, color_schemes; `scripts/items/` entfällt), `scripts/game/` (game, hud) +
+`scripts/game/views/` (board/snake/item/fx_view, item_painter), `scripts/ui/menus/` (Menüskripte, menu_background);
+`tools/build/` (export_all.ps1, serve_web.js), `tools/icons/` (icon_maker); `docs/screenshots/archiv/` (v0.x-Bilder)
+`CMD:` Pfade angepasst: Skriptpfade der 6 Menüszenen, `icon_maker`, Stammordner in `export_all.ps1`/`serve_web.js`
+(eine Ebene tiefer), `make_presentation.js`, CLAUDE.md, README.md, CREDITS.md, ADR 0004
+`CMD:` Bei geschlossenem Editor: `--headless --import` → `TESTS: 67 bestanden, 0 fehlgeschlagen`; Autopilot (Portal +
+Labyrinth, Setup-Menü) rendert korrekt; `node --check` und PowerShell-Parser ohne Fehler
+
+**CLAUDE:** Ältere Einträge dieses Protokolls nennen noch die alten Pfade (Historie, bewusst unverändert).

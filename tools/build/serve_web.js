@@ -1,11 +1,11 @@
 // Minimaler statischer Webserver für den Web-Export (ohne Abhängigkeiten).
-// Aufruf: node tools/serve_web.js [port]   → http://localhost:8060
+// Aufruf: node tools/build/serve_web.js [port]   → http://localhost:8060
 // Der Single-Thread-Export (ADR 0002) braucht keine COOP/COEP-Header.
 const http = require("http");
 const fs = require("fs");
 const path = require("path");
 
-const root = path.resolve(__dirname, "..", "build", "web");
+const root = path.resolve(__dirname, "..", "..", "build", "web");
 const port = Number(process.argv[2]) || 8060;
 const types = {
   ".html": "text/html; charset=utf-8",
