@@ -328,3 +328,20 @@ Nacht Zeitangriff, Turbo+Mauer) → je AVI → ffmpeg (H.264 CRF 20, AAC 160k, 0
 **CLAUDE:** Ursache nur in der Demo: Menü als Kind eines einfachen `Node` → Theme-Vererbung von der Wurzel bricht ab.
 Fix: Theme direkt an die Menü-Instanz; Spielkonfiguration wird jetzt auch für Menü-Szenen gesetzt (Setup zeigt „Portal + Turbo“).
 `CMD:` Neuaufnahme → 78 s, 5,5 MB, H.264 1280×720 @ 30 fps + AAC 48 kHz; Tests 67/67
+
+### 2.23 Transkript-Generator (.odt + Kontroll-PDF)
+> **USER:** Stand (Version 1.0.0, Video, `make_video.sh`, Doku) committen; danach Transkript-Generator (.odt + Kontroll-PDF).
+`CMD:` `git commit` → `f6c18d2 Version 1.0.0 und Gameplay-Video fürs Projektende` (nicht gepusht)
+`CMD:` Neu `tools/projektende/make_transcript.js` (Node, ohne Abhängigkeiten): liest `docs/SESSION_LOG.md`, erkennt
+Überschriften, `USER`-, `CMD`- und `CLAUDE`-Blöcke, Listen, Inline-Code und Fettdruck → flaches ODF
+`build/projektende/snake-garden-transkript.fodt` → LibreOffice headless → `.odt` + `.pdf` in `docs/projektende/`
+`CMD:` Erster Lauf: LibreOffice „source file could not be loaded“ → doppeltes Attribut `fo:padding-bottom` im H1-Stil entfernt
+`CMD:` Sichtprüfung: `pdftoppm` fehlt; Writer-PNG-Export ignoriert die Seitenwahl → neues Hilfsskript
+`tools/projektende/render_pages.py` (läuft mit dem Python von LibreOffice/PyUNO, rendert jede PDF-Seite als PNG)
+`CMD:` Befunde: Folgezeilen der Kästen um eine Tabulatorbreite versetzt, Formatbeschreibung des Protokolls stand
+doppelt vor Sitzung 1, Inline-Code wurde getrennt (`.mcp.j-son`) → Kästen als zweispaltige Tabellen (Etikett | Inhalt),
+Vorspann entfällt (Legende steht auf dem Deckblatt), Silbentrennung in Code-Abschnitten aus
+
+**CLAUDE:** Ergebnis: 12 Seiten A4 – Deckblatt mit Kennzahlen und Legende, verlinktes Inhaltsverzeichnis, je Kategorie
+eigene Schrift (User: Liberation Serif kursiv, Befehl/MCP: Liberation Mono, Claude: Liberation Sans), Fußzeile
+„Seite N von M“. Neu erzeugen mit `node tools/projektende/make_transcript.js`.

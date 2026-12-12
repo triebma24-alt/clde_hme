@@ -121,7 +121,9 @@ so bleiben Szenen diff-freundlich und von Claude gut wartbar.
 - Android: Toolchain eingerichtet (Abschnitt 2), Debug-APK exportiert (2026-12-12), Gerätetest steht aus – bewusst bis zu einem echten Gerät verschoben (kein Emulator); On-Screen-Steuerkreuz ist fertig (Einstellung `show_dpad`, Vorgabe = Touchscreen vorhanden).
 - Exporte: `tools/export_all.ps1` (nur bei geschlossenem Editor) → `build/`; Web lokal testen mit
   `node tools/serve_web.js` → http://localhost:8060. **Linux-Build: ungetestet** (kein Linux-Rechner verfügbar; nur erzeugt).
-- Projektende (`docs/projektende/`): Transkript `.odt` aus `docs/SESSION_LOG.md`, Präsentation `.odp`, Gameplay-Video `.mp4`;
+- Projektende (`docs/projektende/`): Transkript `.odt` aus `docs/SESSION_LOG.md` (`node tools/projektende/make_transcript.js` → `.odt` + Kontroll-PDF;
+  Seiten als PNG prüfen: `libreoffice\program\python.exe -I tools/projektende/render_pages.py <pdf> <ordner>`), Präsentation `.odp`,
+  Gameplay-Video `.mp4` (`bash tools/projektende/make_video.sh`);
   vorher Spielversion auf 1.0.0. LibreOffice headless immer mit
   `-env:UserInstallation=file:///D:/Claude/THG/claude-projekt/libreoffice-profile` (portables Profil); Schriften liegen in
   `libreoffice\share\fonts\truetype\` (aus dem MSI-Ordner `Fonts\` kopiert, nicht in Windows installiert).

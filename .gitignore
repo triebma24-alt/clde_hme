@@ -20,3 +20,6 @@ export_credentials.cfg
 Thumbs.db
 *.tmp
 .vscode/
+
+# LibreOffice-Sperrdateien
+.~lock.*#
