@@ -107,7 +107,8 @@ so bleiben Szenen diff-freundlich und von Claude gut wartbar.
 ## 7. Offene Punkte
 - CC0-Musik auswählen und herunterladen (OK des Users je Datei).
 - Android-Toolchain (nach Web/Desktop); On-Screen-Steuerkreuz ist fertig (Einstellung `show_dpad`, Vorgabe = Touchscreen vorhanden).
-- Export-Templates 4.8 fehlen noch (Stand 2026-12-12, Ordner leer).
+- Exporte: `tools/export_all.ps1` (nur bei geschlossenem Editor) → `build/`; Web lokal testen mit
+  `node tools/serve_web.js` → http://localhost:8060. Linux-Build zu Hause testen.
 - LibreOffice, ffmpeg für das Projektende.
 
 ## 8. Tests, Demo & Screenshots

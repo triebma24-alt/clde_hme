@@ -190,3 +190,16 @@ Todesursache im Game-Over-Fenster; neue Texte DE/EN
 `CMD:` MCP `game_start help.tscn` + `runtime_screenshot`; Demo mit `dpad=1` bis Game Over aufgenommen
 
 **CLAUDE:** Alles sichtbar korrekt. Demo-Läufe laufen jetzt mit `GODOT_MCP_RUNTIME=0` – MCP-Verbindung blieb stabil.
+
+### 2.14 Exporte Web / Windows / Linux
+> **USER:** Templates sind installiert. → Editor geschlossen (Option „Claude exportiert per Kommandozeile“).
+`CMD:` Terminal-Panel: `Get-ChildItem …\export_templates\4.8.stable` → alle Vorlagen inkl. `web_nothreads_*`
+`CMD:` Neu `tools/export_all.ps1`; Terminal-Panel: `& .\tools\export_all.ps1` → **EXPORT OK**
+(Web: `index.wasm` 32 MB, `index.pck` 127 KB; Windows `SnakeGarden.exe` 102 MB; Linux 76 MB)
+`CMD:` `build/.gdignore`, `docs/.gdignore` (Godot importierte PNGs aus build/ und docs/), `tools/*` vom Export ausgeschlossen
+`CMD:` `build/windows/SnakeGarden.exe --write-movie … --quit-after 25` → Titelbild, keine Fehler
+`CMD:` Neu `tools/serve_web.js` (Node, ohne Abhängigkeiten); `node tools/serve_web.js 8060`; eingebauter Browser
+→ Titel, Hauptmenü (ohne „Beenden“), Setup, Partie per Tastatur gespielt (Apfel gegessen, Tod an der Wand)
+
+**CLAUDE:** Alle drei Exporte funktionieren. Linux-Build ist erzeugt, aber auf Windows nicht startbar –
+Test zu Hause unter Linux. Hinweis: Im ausgeblendeten Browser-Panel drosselt der Browser die Bildrate.
