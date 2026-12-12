@@ -1,5 +1,7 @@
-# Exportiert Web, Windows und Linux nach build/ (Presets aus export_presets.cfg).
+# Exportiert Web, Windows, Linux und Android (APK) nach build/ (Presets aus export_presets.cfg).
 # Nur bei GESCHLOSSENEM Godot-Editor ausführen (sonst geht dessen MCP-Registry-Eintrag verloren).
+# Im Terminal-Panel bzw. einer normalen PowerShell starten (nicht aus der Claude-App heraus): Android braucht die
+# echten Editoreinstellungen unter %APPDATA% (SDK-Pfade, Debug-Keystore).
 # Aufruf aus dem Projektordner:  & .\tools\export_all.ps1  [-Debug]
 param(
     [switch]$Debug,
@@ -13,7 +15,9 @@ $mode = if ($Debug) { "--export-debug" } else { "--export-release" }
 $targets = @(
     @{ Preset = "Web";     Path = "build/web/index.html" },
     @{ Preset = "Windows"; Path = "build/windows/SnakeGarden.exe" },
-    @{ Preset = "Linux";   Path = "build/linux/SnakeGarden.x86_64" }
+    @{ Preset = "Linux";   Path = "build/linux/SnakeGarden.x86_64" },
+    # Android immer als Debug-Build (Debug-Keystore des Editors), bis es einen Release-Keystore gibt
+    @{ Preset = "Android"; Path = "build/android/SnakeGarden.apk"; Mode = "--export-debug" }
 )
 
 # Godot soll die Build-Ausgaben nicht als Projekt-Ressourcen importieren
@@ -23,8 +27,11 @@ New-Item -ItemType File -Force build/.gdignore | Out-Null
 $failed = @()
 foreach ($t in $targets) {
     New-Item -ItemType Directory -Force (Split-Path $t.Path) | Out-Null
-    Write-Host "=== Export $($t.Preset) -> $($t.Path)" -ForegroundColor Cyan
-    & $Godot --headless --path $project $mode $t.Preset $t.Path
+    $m = if ($t.Mode) { $t.Mode } else { $mode }
+    Write-Host "=== Export $($t.Preset) ($m) -> $($t.Path)" -ForegroundColor Cyan
+    # Alte Ausgabe entfernen, damit ein fehlgeschlagener Export nicht als Erfolg zählt
+    if (Test-Path $t.Path) { Remove-Item $t.Path -Confirm:$false }
+    & $Godot --headless --path $project $m $t.Preset $t.Path
     if ($LASTEXITCODE -ne 0 -or -not (Test-Path $t.Path)) {
         Write-Host "FEHLER beim Export $($t.Preset) (Exit $LASTEXITCODE)" -ForegroundColor Red
         $failed += $t.Preset

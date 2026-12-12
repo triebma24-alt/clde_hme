@@ -272,3 +272,24 @@ Hauptsymbol mit abgerundetem Rahmen (Pixelmaske); `GODOT_MCP_RUNTIME=0 … --pat
 
 **CLAUDE:** Preset und Icons fertig. Editor hat die Presets noch im alten Stand im Speicher → vor Export-Dialog bzw. für den
 APK-Export Editor neu starten oder schließen (CLI-Export). Hinweise in CLAUDE.md Abschnitt 9.
+
+### 2.20 Erster APK-Export
+> **USER:** Preset + Icons committen/pushen; Editor wird geschlossen, danach APK-Export per Kommandozeile testen.
+`CMD:` `git commit` → `a298f93 Android-Preset und Launcher-Icons anlegen`; `git push` → ok
+`CMD:` `tasklist` → Editor geschlossen; `git status` sauber (Presets nicht überschrieben)
+`CMD:` Terminal-Panel: `Godot_…_console.exe --headless --path . --export-debug Android build/android/SnakeGarden.apk`
+→ **Fehler:** „ETC2/ASTC texture compression is required for Android export“
+`CMD:` `project.godot`: `rendering/textures/vram_compression/import_etc2_astc=true`; Export erneut → **DONE**
+`CMD:` `apksigner verify --print-certs` → v2 + v3 gültig, Godot-Debug-Zertifikat; `aapt2 dump badging/xmltree/permissions`:
+Paket `io.github.triebma24alt.snakegarden`, Label „Snake Garden“, versionName 0.1.0 / Code 1, minSdk 24, targetSdk 36,
+arm64-v8a + armeabi-v7a, `screenOrientation=11` (userLandscape), adaptives Icon mit Vorder-/Hintergrund/monochrom,
+keine Berechtigungen; APK 56 MB
+`CMD:` `tools/export_all.ps1`: Android-Ziel (immer Debug), alte Ausgabe wird vor dem Export entfernt
+
+**CLAUDE:** APK funktioniert formal. aapt2-Warnung zu `themed_icon.xml` stammt aus Godots Vorlage (Icon-Daten stehen
+in `icon.xml`) – harmlos. Gerätetest steht aus (USB-Debugging, Bestätigung am Gerät durch den User).
+
+> **USER:** Commit + Push; Editor wird wieder geöffnet. Aktuell kein Android-Gerät vorhanden.
+
+**CLAUDE:** Gerätetest der APK verschoben, bis ein Gerät da ist (Alternative: Android-Emulator, braucht weitere
+Downloads nach OK des Users).

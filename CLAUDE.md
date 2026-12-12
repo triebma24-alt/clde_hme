@@ -116,7 +116,7 @@ so bleiben Szenen diff-freundlich und von Claude gut wartbar.
 
 ## 7. Offene Punkte
 - CC0-Musik: 3 Stücke eingebunden (assets/CREDITS.md), wählbar unter Einstellungen → Musikstück.
-- Android: Toolchain eingerichtet (Abschnitt 2), erster APK-Export steht aus; On-Screen-Steuerkreuz ist fertig (Einstellung `show_dpad`, Vorgabe = Touchscreen vorhanden).
+- Android: Toolchain eingerichtet (Abschnitt 2), Debug-APK exportiert (2026-12-12), Gerätetest steht aus (derzeit kein Gerät; Alternative Emulator); On-Screen-Steuerkreuz ist fertig (Einstellung `show_dpad`, Vorgabe = Touchscreen vorhanden).
 - Exporte: `tools/export_all.ps1` (nur bei geschlossenem Editor) → `build/`; Web lokal testen mit
   `node tools/serve_web.js` → http://localhost:8060. Linux-Build zu Hause testen.
 - LibreOffice, ffmpeg für das Projektende.
@@ -147,5 +147,7 @@ so bleiben Szenen diff-freundlich und von Claude gut wartbar.
   Release-Keystore erst für Play Store (AAB braucht Gradle + NDK), niemals committen.
 - Icons: `assets/icons/` (192 px Haupticon, 432 px adaptiv Vorder-/Hintergrund/monochrom, 512 px Projekt-Icon),
   erzeugt mit `Godot_…_console.exe --path . res://tools/icon_maker.tscn` (nicht headless; bei offenem Editor `GODOT_MCP_RUNTIME=0`).
+- Projekteinstellung `rendering/textures/vram_compression/import_etc2_astc=true` ist Pflicht für Android.
+- CLI-Export nur im Terminal-Panel/normaler PowerShell (echte `%APPDATA%`-Editoreinstellungen), z. B. `tools/export_all.ps1`.
 - Wird `export_presets.cfg` außerhalb des Editors geändert, Editor vor dem Öffnen des Export-Dialogs neu starten –
   sonst überschreibt er die Datei mit seinem alten Stand.
