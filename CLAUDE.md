@@ -93,6 +93,7 @@ spiel/
 │   └── ui/                     # ui_kit, hud, dpad, item_icon, menu_background, Menüskripte
 ├── docs/adr/                   # Architecture Decision Records
 ├── docs/SESSION_LOG.md         # Fortlaufendes Sitzungsprotokoll
+├── docs/readme/                # Banner, Gameplay-GIF, Social-Preview für README/GitHub
 ├── export_presets.cfg          # Web (ohne Threads), Windows, Linux, Android (APK, Debug-Signatur)
 ├── tools/                      # export_all.ps1, serve_web.js, icon_maker.tscn (Icons neu erzeugen)
 └── CLAUDE.md

@@ -385,3 +385,17 @@ Entwicklung (Tests, Autopilot-Demo, Exporte), Architektur mit Klassendiagramm, P
 `CMD:` Aktuelle Screenshots `docs/screenshots/v1.0-*.png` (Standbilder aus dem Gameplay-Video)
 
 **CLAUDE:** Für das Repository ist noch keine Lizenz festgelegt (nur das MCP-Addon hat MIT) – Entscheidung beim User.
+
+### 2.27 Repository verschönert
+> **USER:** Das Repository verschönern.
+`CMD:` ffmpeg: `docs/readme/banner.png` (Ausschnitt des Titelbilds), `docs/readme/gameplay.gif` (3 × 3 s: Klassisch, Portal +
+Labyrinth/Neon, Turbo + Mauer; 560 px, 12 fps, 527 KB), `docs/readme/social-preview.png` (1280×640)
+`CMD:` `README.md` überarbeitet: zentrierter Kopf mit Banner, Badges (Version, Godot, Tests, Plattformen, Musik, Sprachen),
+Schnellnavigation, Gameplay-Animation, Modi/Items nebeneinander, Screenshot-Raster mit Bildunterschriften, Status-Symbole,
+aufklappbare Abschnitte (Demo-Optionen, Projektstruktur), Ausblick als Checkliste
+`CMD:` `.gitattributes`: `addons/**` als `linguist-vendored`, `docs/**` und `tools/projektende/**` als `linguist-documentation`
+→ GitHub-Sprachstatistik zeigt den eigenen Spielcode statt der 335 Addon-Dateien
+`CMD:` Vorschau über die GitHub-Markdown-API (Datei-Modus) + lokaler Server → alle 16 Bilder/Badges laden, Anker stimmen
+
+**CLAUDE:** Beschreibung, Themen und Social-Preview-Bild des GitHub-Repos lassen sich nur in den Repo-Einstellungen setzen
+(kein `gh` installiert) – Vorschlag an den User.

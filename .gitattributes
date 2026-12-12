@@ -16,3 +16,9 @@
 *.odp binary
 *.mp4 binary
 *.webm binary
+*.gif binary
+
+# GitHub-Sprachstatistik: nur der eigene Spielcode zählt
+addons/** linguist-vendored
+docs/** linguist-documentation
+tools/projektende/** linguist-documentation
