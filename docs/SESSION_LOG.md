@@ -223,3 +223,40 @@ nur bei Bedarf erzeugt); `GameSettings.music_track` + `MUSIC_ORDER`; Einstellung
 `debugger_get_log` → keine Fehler
 
 **CLAUDE:** Musik eingebunden; Standard ist „Blumenbeet“. Ob die Stücke gut klingen, muss der User per Ohr prüfen.
+
+### 2.16 Android-Einrichtung, Stufe 1 (portabel)
+> **USER:** Commit + Push der Musik; Download-Details für JDK 17 und Android-SDK vorlegen.
+`CMD:` `git commit` → `a610d54 CC0-Musik einbinden …`; `git push` → ok
+`CMD:` Godot-Doku „Exporting for Android“ (4.8): automatische Einrichtung möglich, legt SDKs aber im Editor-Ordner ab →
+manuell portabel; Adoptium-API (JDK 17), developer.android.com + `repository2-3.xml` (Paketgrößen, Prüfsummen)
+
+> **USER:** Stufe 1 freigegeben (JDK 17, Command-line Tools); für Stufe 2 Lizenztext vorab zeigen und fragen.
+`CMD:` `curl` → `OpenJDK17U-jdk_x64_windows_hotspot_17.0.21.1_2.zip` (SHA-256 = Adoptium-Wert ✔),
+`commandlinetools-win_latest.zip` (SHA-1 = Google-Verzeichnis, Version 17093898 ✔)
+`CMD:` entpackt nach `D:\Claude\THG\claude-projekt\jdk17\` und `…\android-sdk\cmdline-tools\latest\`; `java -version` → Temurin 17.0.21.1
+`CMD:` `sdkmanager --version` → meldet „sdkmanager ist veraltet, Android CLI 1.1“ und hat dabei die Android CLI nach
+`%USERPROFILE%\.android\bin` + `\cli` entpackt (≈ 260 MB, außerhalb von D:\, unerwartet); Metriken: `hasOptedIn=false`
+`CMD:` Lizenz der drei Pakete aus `repository2-3.xml`: `android-sdk-license` (platform-tools stabil r37.0.3; r37.0.4 ist Vorschau-Kanal)
+
+**CLAUDE:** Stufe 1 fertig und geprüft. Stufe 2 wartet auf die Lizenz-Zustimmung des Users. Nebenwirkung der
+Android CLI dem User gemeldet.
+
+### 2.17 Android-Einrichtung, Stufe 2
+> **USER:** Stimmt dem Android SDK License Agreement (16.01.2019) zu; Installation der drei Pakete mit `--no-metrics` freigegeben.
+Android CLI unter `%USERPROFILE%\.android\` vorerst liegen lassen.
+`CMD:` Terminal-Panel: `android-cli.exe --no-metrics sdk --sdk=D:\Claude\THG\claude-projekt\android-sdk install
+platform-tools@37.0.3 build-tools/36.1.0 platforms/android-36` → 7,8 + 56,6 + 62,8 MB geladen, entpackt
+`CMD:` Prüfung: platform-tools 37.0.3 (`adb` 1.0.41), build-tools 36.1.0 (`apksigner` 0.9, `zipalign`),
+platforms/android-36 r2; Lizenzdatei `licenses\android-sdk-license` angelegt
+
+**CLAUDE:** SDK vollständig für APK-Export aus der fertigen Vorlage (ohne NDK/Gradle). Nächste Schritte: Pfade in
+Godot-Editoreinstellungen eintragen, Umgang mit der Android CLI unter `%USERPROFILE%\.android\` klären.
+
+### 2.18 Android-Pfade in Godot
+> **USER:** Pfade per MCP eintragen; `.android\bin` und `\cli` liegen lassen und dokumentieren; danach committen und pushen.
+`CMD:` MCP `execute_code` (Kanal editor) über `EditorInterface.get_editor_settings()`:
+vorher `C:/Users/traub/AppData/Roaming/Godot/java-sdk-17` bzw. `…/android-sdk` (Standardwerte, Ordner existierten nicht) →
+`export/android/java_sdk_path = D:/Claude/THG/claude-projekt/jdk17`, `export/android/android_sdk_path = D:/Claude/THG/claude-projekt/android-sdk`
+`CMD:` Terminal-Panel: `Select-String editor_settings-4.8.tres` → beide Pfade in der echten Datei gespeichert
+
+**CLAUDE:** Android-Toolchain vollständig eingerichtet; Verhalten der Android CLI in CLAUDE.md (Abschnitt 2) dokumentiert.

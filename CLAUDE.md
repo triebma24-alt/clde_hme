@@ -18,7 +18,16 @@ Namen – keine Übernahme fremder Assets). Plattformen: Web (HTML5), Windows, L
 | Node.js (portabel, für MCP) | `D:\Claude\THG\claude-projekt\nodejs\` |
 | Projekt | `D:\Claude\THG\claude-projekt\spiel\` |
 | Export-Templates 4.8 | `%APPDATA%\Godot\export_templates\4.8.stable\` |
-| JDK 17 / Android-SDK | **noch nicht installiert** – geplant portabel unter `D:\Claude\THG\claude-projekt\` (ADR 0007) |
+| JDK 17 (Temurin 17.0.21.1) | `D:\Claude\THG\claude-projekt\jdk17\` |
+| Android-SDK | `D:\Claude\THG\claude-projekt\android-sdk\` (cmdline-tools, platform-tools 37.0.3, build-tools 36.1.0, platforms/android-36) |
+
+Android-Hinweise (2026-12-12):
+- Pfade stehen in den **Godot-Editoreinstellungen** (Export → Android → Java/Android SDK Path), nicht im Projekt.
+- `sdkmanager` ist veraltet: Jeder Aufruf entpackt die „Android CLI“ (~260 MB) nach `%USERPROFILE%\.android\bin` und `\cli`
+  (außerhalb von `D:\`, bewusst dort belassen). Pakete nachinstallieren mit
+  `android-cli.exe --no-metrics sdk --sdk=D:\Claude\THG\claude-projekt\android-sdk install <paket>` und `JAVA_HOME` auf `jdk17`.
+- In `%USERPROFILE%\.android\` liegen auch `adbkey` und `analytics.settings` – nicht löschen.
+- NDK/CMake nicht installiert (nur für Gradle-Builds/AAB nötig). Lizenz-Zustimmung (SDK License) gab der User selbst.
 
 Git-Identität ist **nur lokal im Repo** gesetzt (`user.name=Max`, GitHub-noreply-Adresse).
 Remote: `origin = https://github.com/triebma24-alt/clde_hme.git` (Anmeldung über Git Credential Manager).
@@ -106,7 +115,7 @@ so bleiben Szenen diff-freundlich und von Claude gut wartbar.
 
 ## 7. Offene Punkte
 - CC0-Musik: 3 Stücke eingebunden (assets/CREDITS.md), wählbar unter Einstellungen → Musikstück.
-- Android-Toolchain (nach Web/Desktop); On-Screen-Steuerkreuz ist fertig (Einstellung `show_dpad`, Vorgabe = Touchscreen vorhanden).
+- Android: Toolchain eingerichtet (Abschnitt 2), erster APK-Export steht aus; On-Screen-Steuerkreuz ist fertig (Einstellung `show_dpad`, Vorgabe = Touchscreen vorhanden).
 - Exporte: `tools/export_all.ps1` (nur bei geschlossenem Editor) → `build/`; Web lokal testen mit
   `node tools/serve_web.js` → http://localhost:8060. Linux-Build zu Hause testen.
 - LibreOffice, ffmpeg für das Projektende.
