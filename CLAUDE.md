@@ -117,5 +117,13 @@ so bleiben Szenen diff-freundlich und von Claude gut wartbar.
   oder `scene=res://scenes/menus/setup.tscn`). Mit `--write-movie <pfad>/f.png --fixed-fps 10 --quit-after N`
   entstehen Einzelbilder (Screenshots/Video fürs Projektende). Ablage ausgewählter Bilder: `docs/screenshots/`.
 - `tests/` ist vom Export ausgeschlossen (`exclude_filter`).
-- Achtung: Ein `--headless --editor`/`--import`-Lauf überschreibt den MCP-Registry-Eintrag des laufenden
-  Editors → danach Editor neu starten, falls die MCP-Tools „no registry entry“ melden.
+- **Regel: Solange der Godot-Editor läuft, Godot aus der Claude-App nur mit `GODOT_MCP_RUNTIME=0` starten**
+  (z. B. `GODOT_MCP_RUNTIME=0 Godot_…_console.exe --headless --path . res://tests/run_tests.tscn`) und **keine**
+  Editor-/Import-/Export-Läufe (`--editor`, `--import`, `--export-*`). Grund: Aus der Claude-Desktop-App
+  gestartete Prozesse (auch der MCP-Server) sehen unter `%APPDATA%` eine **app-eigene Dateikopie**. Jeder
+  Godot-Lauf mit aktivem MCP-Addon (Editor-Modus oder Autoload `MCPRuntimeServer`) schreibt dort eine eigene
+  `%APPDATA%\godot-mcp-toolkit\projects.json`, die die echte Datei des Editors verdeckt → MCP meldet
+  `AUTH_FAILED: no registry entry`. `GODOT_MCP_RUNTIME=0` hält einen Spiellauf aus der Registry heraus.
+  Exporte: im Editor (Projekt → Exportieren) oder bei **geschlossenem** Editor per Kommandozeile.
+- Behebung, falls es doch passiert: die App-Kopie `projects.json` umbenennen (nur nach OK des Users;
+  2026-12-12 als `projects.json.app-copy-backup` geschehen), danach ist die echte Datei wieder sichtbar.

@@ -147,3 +147,29 @@ Labyrinth-Startbereich) → **65/65 bestanden**
 - Setup-/Einstellungsmenü zu hoch für 720 px → kompakter.
 Screenshots unter `docs/screenshots/`. Musik ist ein generierter Platzhalter-Loop (CC0-Download
 braucht OK je Datei).
+
+### 2.11 Commit, Push, MCP-Diagnose
+> **USER:** Änderungen committen; danach pushen; Editor ist neu gestartet.
+`CMD:` `git commit` → `7be9039 v0.1: spielbares Grundgerüst von Snake Garden`; `git push origin main` → ok
+`CMD:` `project_get_settings` → weiterhin `AUTH_FAILED: no registry entry`
+`CMD:` Server-Code gelesen (`registry.js`: liest `%APPDATA%\godot-mcp-toolkit\projects.json` → `by_path`)
+`CMD:` Terminal-Panel (außerhalb der App): echte `projects.json` enthält den Editor-Eintrag (Port 6550)
+
+**CLAUDE:** Ursache: Prozesse, die aus der Claude-App starten (MCP-Server, meine Godot-CLI-Läufe), sehen
+unter `%APPDATA%` eine app-eigene Dateikopie. Der headless Godot-Lauf um 14:37 hat dort eine leere
+`projects.json` angelegt, die die echte Datei verdeckt. Lösung: diese App-Kopie entfernen/umbenennen,
+damit die echte Datei durchscheint. **Künftig keine headless Editor-/Import-Läufe aus der App**, solange
+der Editor läuft (oder Ports/Token-Pfad per Env-Variable pinnen).
+`CMD:` (nach Freigabe durch den User) App-Kopie `projects.json` → `projects.json.app-copy-backup` umbenannt
+`CMD:` `project_get_settings` → ok (Renderer `gl_compatibility`); `game_start main` → Laufzeit-Port 6570,
+`runtime_screenshot` → Titelbild, `debugger_get_log` → keine Fehler; `game_stop`
+
+**CLAUDE:** MCP-Verbindung zu Editor und Laufzeit funktioniert.
+
+### 2.12 Regel in CLAUDE.md, Commit & Push
+> **USER:** Regel zu Editor-/Import-Läufen in CLAUDE.md eintragen, committen, pushen, weiter ausbauen,
+> prüfen, warum Neon aktiv war; Bescheid geben, wenn Export-Templates bereitstehen.
+
+**CLAUDE:** Beim Formulieren korrigiert: Auch Spiel-/Testläufe schreiben die Registry (Autoload
+`MCPRuntimeServer`, Laufzeit-Port) – die leere Kopie stammte aus einem Demo-Lauf um 14:37. Regel daher:
+aus der App nur mit `GODOT_MCP_RUNTIME=0` starten, keine Editor-/Import-/Export-Läufe bei offenem Editor.
